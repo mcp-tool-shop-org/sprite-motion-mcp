@@ -1,0 +1,291 @@
+{
+  "authorship": {
+    "parts": [],
+    "places": []
+  },
+  "boundaries": [
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": ".github",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "docs",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "pipeline",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "poses",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "root",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "src",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    }
+  ],
+  "churn": {
+    "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
+    "files": [
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": ".gitignore"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "LICENSE"
+      },
+      {
+        "commits": 1,
+        "lines": 56,
+        "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
+        "path": "SECURITY.md"
+      },
+      {
+        "commits": 1,
+        "lines": 53,
+        "path": "docs/design.md"
+      },
+      {
+        "commits": 4,
+        "lines": 1325,
+        "path": "package-lock.json"
+      },
+      {
+        "commits": 1,
+        "lines": 28,
+        "path": "package.json"
+      },
+      {
+        "commits": 2,
+        "lines": 298,
+        "path": "pipeline/apply_placement.py"
+      },
+      {
+        "commits": 1,
+        "lines": 60,
+        "path": "pipeline/bones.py"
+      },
+      {
+        "commits": 1,
+        "lines": 88,
+        "path": "pipeline/clean_skin.py"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": "pipeline/decimate.py"
+      },
+      {
+        "commits": 1,
+        "lines": 69,
+        "path": "pipeline/jury.py"
+      },
+      {
+        "commits": 1,
+        "lines": 97,
+        "path": "pipeline/posesolve.py"
+      },
+      {
+        "commits": 1,
+        "lines": 87,
+        "path": "pipeline/turntable.py"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "pipeline/wsl_rig_mesh.sh"
+      },
+      {
+        "commits": 1,
+        "lines": 149,
+        "path": "poses/anticipation.json"
+      },
+      {
+        "commits": 1,
+        "lines": 91,
+        "path": "poses/guard.json"
+      },
+      {
+        "commits": 1,
+        "lines": 151,
+        "path": "poses/hurt.json"
+      },
+      {
+        "commits": 1,
+        "lines": 125,
+        "path": "poses/idle.json"
+      },
+      {
+        "commits": 1,
+        "lines": 143,
+        "path": "poses/recovery.json"
+      },
+      {
+        "commits": 1,
+        "lines": 143,
+        "path": "poses/strike.json"
+      },
+      {
+        "commits": 1,
+        "lines": 28,
+        "path": "src/config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 220,
+        "path": "src/index.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "src/run.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "tsconfig.json"
+      }
+    ]
+  },
+  "confidence": {
+    "level": "low",
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions"
+  },
+  "generatedAt": "2026-12-05T18:37:43.526Z",
+  "generatedFrom": {
+    "commit": "76aa4da19203a64d9300eb2ff2b94b542346687c"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
+  },
+  "pairs": [],
+  "parameters": {
+    "appliedChangesetLimit": 8,
+    "changeset": 50,
+    "changesetFraction": 0.25,
+    "cohesionDrop": 0.2,
+    "couplingPopulation": "source",
+    "fallenShared": 3,
+    "floor": "fallen",
+    "floorHeld": false,
+    "floorTrigger": "both",
+    "headDate": "2026-12-01T06:01:35-05:00",
+    "inScopeFiles": 32,
+    "pinnedStart": null,
+    "priorFloor": null,
+    "qualifyingCommits": 4,
+    "qualifyingMinimum": 30,
+    "revisions": 5,
+    "shared": 10,
+    "sharedFloorUsed": 3,
+    "since": "2026-06-04T11:01:35.000Z",
+    "sourceExtensions": [
+      ".js",
+      ".mjs",
+      ".cjs",
+      ".jsx",
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts",
+      ".py",
+      ".rs",
+      ".gd"
+    ],
+    "sourceFileReach": 20,
+    "sourceFileRise": 25,
+    "sourceFilesReachingStrongFloor": 0,
+    "strength": 0.5,
+    "windowDays": 180
+  },
+  "strengthDefinition": "strength is the shared qualifying commits divided by either. either is the number of qualifying commits that touch either file."
+}

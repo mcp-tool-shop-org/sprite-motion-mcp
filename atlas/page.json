@@ -1,0 +1,117 @@
+{
+  "authored": [
+    ".github/",
+    "docs/",
+    "poses/",
+    "root"
+  ],
+  "breaks": [],
+  "changes": {
+    "first": true
+  },
+  "changesTogether": [],
+  "changesTogetherNote": [
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+  ],
+  "changesTogetherWithTests": 0,
+  "commit": "76aa4da19203a64d9300eb2ff2b94b542346687c",
+  "defaultBranch": "main",
+  "derived": "6 parts, mostly Python (7 files), TypeScript (3) and shell (1). Work enters through 2 doors; the busiest is sprite-motion-mcp, which reaches 1 part. People run sprite-motion-mcp.",
+  "doors": [
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "package.json",
+      "id": "package.json#sprite-motion-mcp",
+      "kind": "command",
+      "landings": [],
+      "name": "sprite-motion-mcp",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 3
+        }
+      ],
+      "runs": [
+        "src/index.ts"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/atlas.yml",
+      "id": ".github/workflows/atlas.yml",
+      "landings": [],
+      "name": "Atlas",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main except when only **/*.md changes",
+        "on a push to main except when only **/*.md changes",
+        "or by hand"
+      ]
+    }
+  ],
+  "duplicates": [],
+  "duplicatesLead": null,
+  "duplicatesNote": [],
+  "edges": [],
+  "engine": "1.28.0",
+  "generated": [],
+  "generatedAt": "2026-12-05T18:37:43.526Z",
+  "limits": [
+    "3 writes and 3 reads use paths built at run time and are not named here.",
+    "5 writes and 4 reads go to a path their caller passes, not to this repository.",
+    "3 commands are built at run time and not followed.",
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions."
+  ],
+  "mainDoor": "package.json#sprite-motion-mcp",
+  "partLabels": {
+    ".github": ".github",
+    "docs": "docs",
+    "pipeline": "pipeline",
+    "poses": "poses",
+    "root": "the repository root",
+    "src": "src"
+  },
+  "parts": 6,
+  "readers": [],
+  "repo": "mcp-tool-shop-org/sprite-motion-mcp",
+  "sequences": [],
+  "startDoor": "package.json#sprite-motion-mcp",
+  "startHere": [
+    "src/index.ts",
+    "src/run.ts",
+    "src/config.ts"
+  ],
+  "summary": null,
+  "summaryFrom": null,
+  "testFiles": 0,
+  "testedBy": {
+    "pipeline": 0,
+    "src": 0
+  },
+  "unnamedWrites": 3,
+  "unread": [],
+  "unreadFiles": 0,
+  "unreadNote": [],
+  "untested": [],
+  "untestedNote": [
+    "No test files were found by name."
+  ],
+  "written": 0
+}
