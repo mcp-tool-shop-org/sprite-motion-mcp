@@ -1,0 +1,26 @@
+summary: ""
+boundaries:
+  - name: docs
+    globs:
+      - docs/**
+    role: docs
+  - name: pipeline
+    globs:
+      - pipeline/**
+    role: code
+  - name: poses
+    globs:
+      - poses/**
+    role: data
+  - name: root
+    globs:
+      - "*"
+    role: config
+  - name: src
+    globs:
+      - src/**
+    role: code
+  - name: .github
+    globs:
+      - .github/**
+    role: config

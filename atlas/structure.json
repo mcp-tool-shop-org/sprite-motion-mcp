@@ -1,0 +1,608 @@
+{
+  "boundaries": [
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "010dd12e5530ddffdbd8c129a75af236dc1fa0ab97991078414b8ac90b0ecb9d",
+          "path": ".github/workflows/atlas.yml"
+        }
+      ],
+      "globs": [
+        ".github/**"
+      ],
+      "importConfidence": "full",
+      "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "51f50ccf66268804a9c759f68553a42aa673b0f1cbb28bc8aea5e2763ad9d906",
+          "path": "docs/design.md"
+        }
+      ],
+      "globs": [
+        "docs/**"
+      ],
+      "importConfidence": "full",
+      "name": "docs",
+      "origin": "authored",
+      "role": "docs",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "apply_pose",
+            "apply_role_pose",
+            "arg",
+            "co",
+            "place",
+            "place_on_hand",
+            "place_v4",
+            "rig_character"
+          ],
+          "failurePaths": [
+            {
+              "in": "_import_weapon",
+              "kind": "except",
+              "line": 52
+            },
+            {
+              "in": "rig_character",
+              "kind": "except",
+              "line": 268
+            }
+          ],
+          "hash": "93fe6ce6feb90e017298399de02bfc18663236d3d81840e5248c14bd978d12e3",
+          "path": "pipeline/apply_placement.py"
+        },
+        {
+          "exports": [
+            "arg",
+            "render"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 40
+            },
+            {
+              "kind": "except",
+              "line": 58
+            }
+          ],
+          "hash": "df16ecc812f9031b59816349bce36d48543501615c5b0f4b2b9efbf461cd8fdc",
+          "path": "pipeline/bones.py"
+        },
+        {
+          "exports": [
+            "arg",
+            "has"
+          ],
+          "hash": "8cb2f93182a6d66afdfe6fbf8d7220128c8fcee34f4a8bbb2c39ad719094accd",
+          "path": "pipeline/clean_skin.py"
+        },
+        {
+          "exports": [
+            "arg"
+          ],
+          "hash": "3954a285e9d54da15186e7427fcfb9bc134ac50892ee33da46999be998243de0",
+          "path": "pipeline/decimate.py"
+        },
+        {
+          "exports": [
+            "b64",
+            "call",
+            "prompt"
+          ],
+          "failurePaths": [
+            {
+              "in": "call",
+              "kind": "except",
+              "line": 61
+            }
+          ],
+          "hash": "c0f605f263fdf601c0a3c0c818401e3300dbd67da9b9ce96cbcd3ef1636a59bc",
+          "path": "pipeline/jury.py"
+        },
+        {
+          "exports": [
+            "aff",
+            "handpos",
+            "pivot",
+            "rot",
+            "search",
+            "solve",
+            "visit"
+          ],
+          "hash": "a1df4472af06d02225e9580ad8b169d46f6ce0451433ac25ff301dbf7d838e1f",
+          "path": "pipeline/posesolve.py"
+        },
+        {
+          "exports": [
+            "arg",
+            "render",
+            "sun"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 63
+            },
+            {
+              "kind": "except",
+              "line": 68
+            }
+          ],
+          "hash": "383d58705c599d8803b1f24234111c38f6cac40e13b3e0a3cffad78a355e7bd6",
+          "path": "pipeline/turntable.py"
+        },
+        {
+          "hash": "dcd608478cd35ad29d99e25fb3d62953df3b626caeeabf52de5094890a27c03c",
+          "path": "pipeline/wsl_rig_mesh.sh"
+        }
+      ],
+      "globs": [
+        "pipeline/**"
+      ],
+      "importConfidence": "full",
+      "name": "pipeline",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 4,
+          "where": [
+            "caller"
+          ],
+          "writes": 4
+        }
+      ],
+      "outsideReads": 4,
+      "outsideWrites": 4,
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "68e446322fac4ea5a0e20a7168597bf94e6ce28d56868d1861e8fb41f2f67317",
+          "path": "poses/anticipation.json"
+        },
+        {
+          "hash": "0b3d93174e5713ea963cddfc9d48637c0242bcdf686a05b8f068e10c6cd3321a",
+          "path": "poses/guard.json"
+        },
+        {
+          "hash": "643acecf53ea28667d8f3420d9dcddc85e86a81c518e894f89c345a7736b65da",
+          "path": "poses/hurt.json"
+        },
+        {
+          "hash": "4d7e1f5048613b7adca2218c1c60767c675518f42fe8ba17349134da42168217",
+          "path": "poses/idle.json"
+        },
+        {
+          "hash": "e62c99ea895abd8682026f5c6a32b40afffed59a43e9521f013a29e5f77172c2",
+          "path": "poses/recovery.json"
+        },
+        {
+          "hash": "118ea39791dcb7e9a9175208f88afdc81a54d4fc973ec2a7012f926b5786b614",
+          "path": "poses/strike.json"
+        }
+      ],
+      "globs": [
+        "poses/**"
+      ],
+      "importConfidence": "full",
+      "name": "poses",
+      "origin": "authored",
+      "role": "data",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "b5ec685b07939d509a73eea9eecddd75d8fa03f3469d4a1a9713df446b0978f0",
+          "path": ".gitignore"
+        },
+        {
+          "hash": "4f601e571235d6967a64b9bf3bcb2148aef4120be07b433ef5bc8026e2d61e7f",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "LICENSE"
+        },
+        {
+          "hash": "86ec05c967ac1ac6b4dba2f1e38c021dfd05b4f8502c1c43aaad64f080a28a88",
+          "path": "README.md"
+        },
+        {
+          "hash": "1aee2524b0f5be204310a0ff42e5139ac2056f1b28f024df270cd575b0e80fdc",
+          "path": "SECURITY.md"
+        },
+        {
+          "hash": "9521aadfb308018dce02d12c1b96424be1c2438b8ee49db072b2c43a2597d103",
+          "path": "package-lock.json"
+        },
+        {
+          "hash": "98b6a2870ad7b6ed4f6f06999fe8da7df709327f889752edf047302f8ac53dbd",
+          "path": "package.json"
+        },
+        {
+          "hash": "08858746af5f0907024819e779b36abad5354ade1f414f6859900b4591739960",
+          "path": "tsconfig.json"
+        }
+      ],
+      "globs": [
+        "*"
+      ],
+      "importConfidence": "full",
+      "name": "root",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 3,
+      "dynamicSpawns": 3,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 3,
+      "entryPoints": [
+        "src/index.ts"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "84f8e1b09502c1e839bf35df8d14becaa1f6b8f3b4f0c8019c41a1cf714264fe",
+          "path": "src/config.ts"
+        },
+        {
+          "entry": "S",
+          "entryRule": 1,
+          "failurePaths": [
+            {
+              "in": "parseVerdict",
+              "kind": "catch",
+              "line": 47
+            },
+            {
+              "kind": "catch",
+              "line": 215
+            }
+          ],
+          "hash": "81aa26b688e9db20074247aa8f58da8ccffff3529643a64e1aa26803f558de61",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "Server"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/server/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "StdioServerTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/server/stdio.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "CallToolRequestSchema"
+                },
+                {
+                  "name": "ListToolsRequestSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/types.js",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/config.ts",
+            "src/run.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            }
+          ],
+          "path": "src/index.ts",
+          "sequences": []
+        },
+        {
+          "exports": [
+            "blender",
+            "python",
+            "run",
+            "wsl"
+          ],
+          "failurePaths": [
+            {
+              "in": "pin",
+              "kind": "catch",
+              "line": 48
+            }
+          ],
+          "hash": "89b57689546ff2dd58b8b365de647cba4e2a321eddd1f12bf1363ef1d492d978",
+          "importsFiles": [
+            "src/config.ts"
+          ],
+          "path": "src/run.ts"
+        }
+      ],
+      "frameworks": [
+        "mcp"
+      ],
+      "globs": [
+        "src/**"
+      ],
+      "importConfidence": "full",
+      "name": "src",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 0,
+          "where": [
+            "caller"
+          ],
+          "writes": 1
+        }
+      ],
+      "outsideWrites": 1,
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    }
+  ],
+  "doors": [
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "atlas",
+          "programs": [
+            "npx"
+          ],
+          "step": "Atlas check"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/atlas.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "atlas",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Atlas",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "package.json",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "sprite-motion-mcp",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 3
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "src/index.ts",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    }
+  ],
+  "edges": [],
+  "engine": "1.28.0",
+  "generatedFrom": {
+    "commit": "76aa4da19203a64d9300eb2ff2b94b542346687c",
+    "tracked": 27
+  },
+  "landings": [],
+  "manifests": [
+    {
+      "name": "@mcptoolshop/sprite-motion-mcp",
+      "path": "package.json",
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "0.1.0"
+    }
+  ],
+  "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+      "range": "^1.0.0",
+      "version": "1.32.1",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^22.0.0",
+      "version": "22.20.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.5.0",
+      "version": "5.9.3",
+      "versionFrom": "package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [],
+  "submodules": [],
+  "symlinks": [],
+  "testFiles": 0,
+  "unassigned": []
+}
