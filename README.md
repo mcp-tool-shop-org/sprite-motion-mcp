@@ -1,5 +1,7 @@
 # sprite-motion-mcp
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/sprite-motion-mcp)](https://m8ven.ai/mcp/mcp-tool-shop-org/sprite-motion-mcp?s=readme)
+
 **Drive the studio's rigged-character pipeline from an agent — decimate, auto-rig, pose, attach weapons, render, and verify, without touching a browser or a shell.**
 
 `sprite-motion-mcp` exposes the proven [sprite-motion](https://github.com/mcp-tool-shop-org/sprite-motion) loop as Model Context Protocol tools. An agent (or you, from any MCP client) can take a generated character mesh all the way to a posed, weapon-attached, jury-verified game asset — and batch it across a whole roster — by calling tools, not by hand-running Blender.
