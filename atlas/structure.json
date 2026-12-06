@@ -251,7 +251,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "86ec05c967ac1ac6b4dba2f1e38c021dfd05b4f8502c1c43aaad64f080a28a88",
+          "hash": "2adc412a2f6cab2029cee24dac69589ebfc4ce012cd991059968bcf2a2762a90",
           "path": "README.md"
         },
         {
@@ -263,11 +263,11 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "98b6a2870ad7b6ed4f6f06999fe8da7df709327f889752edf047302f8ac53dbd",
+          "hash": "d8b2a8bef2ec583ba8a07ff99ef2e931e34612c4ed85472d9da24195e327e740",
           "path": "package.json"
         },
         {
-          "hash": "08858746af5f0907024819e779b36abad5354ade1f414f6859900b4591739960",
+          "hash": "5522bd1d32d27b0a748fdc98065517aee026e4fa87d47ece5c8b18d1ccd78b23",
           "path": "tsconfig.json"
         }
       ],
@@ -302,14 +302,14 @@
             {
               "in": "parseVerdict",
               "kind": "catch",
-              "line": 47
+              "line": 50
             },
             {
               "kind": "catch",
-              "line": 215
+              "line": 250
             }
           ],
-          "hash": "81aa26b688e9db20074247aa8f58da8ccffff3529643a64e1aa26803f558de61",
+          "hash": "78be817405ce93ab0c0e062fa363749b2f8ddd7d4c844a0dd377585af399b976",
           "importNames": [
             {
               "form": "import",
@@ -405,6 +405,66 @@
       ],
       "outsideWrites": 1,
       "role": "code",
+      "testedBy": 1,
+      "testedThroughSpawn": true,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "9dd5c58ce393ee937ceaca462e7443f237d40a95065e7ee807625819734315b1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "StdioClientTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/stdio.js",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            }
+          ],
+          "path": "test/server.test.js",
+          "spawns": [
+            "src/index.ts"
+          ],
+          "testFramework": "node --test"
+        }
+      ],
+      "globs": [
+        "test/**"
+      ],
+      "importConfidence": "full",
+      "name": "test",
+      "origin": "authored",
+      "role": "test",
       "testedBy": 0,
       "unresolvedSites": 0
     }
@@ -553,8 +613,8 @@
   "edges": [],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "76aa4da19203a64d9300eb2ff2b94b542346687c",
-    "tracked": 27
+    "commit": "717973b2a044e1dc3dafa4d65a61c0104cb82813",
+    "tracked": 28
   },
   "landings": [],
   "manifests": [
@@ -603,6 +663,9 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 0,
+  "testFiles": 1,
+  "testsNotRun": [
+    "test/server.test.js"
+  ],
   "unassigned": []
 }

@@ -7,16 +7,43 @@
   ],
   "breaks": [],
   "changes": {
-    "first": true
+    "fileCounts": {
+      "added": 1,
+      "assigned": 0,
+      "changed": 4,
+      "moved": 0,
+      "parts": 3,
+      "removed": 0,
+      "unassigned": 0
+    },
+    "items": [
+      {
+        "kind": "part",
+        "sentence": "test is a new part, drawn from `test/**`.",
+        "subjects": [
+          "test"
+        ]
+      },
+      {
+        "kind": "counts",
+        "sentence": "1 file added and 4 changed content, across 3 parts.",
+        "subjects": []
+      }
+    ],
+    "since": {
+      "commit": "76aa4da19203a64d9300eb2ff2b94b542346687c",
+      "generatedAt": "2026-12-05T18:37:43.526Z"
+    },
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "76aa4da19203a64d9300eb2ff2b94b542346687c",
+  "commit": "717973b2a044e1dc3dafa4d65a61c0104cb82813",
   "defaultBranch": "main",
-  "derived": "6 parts, mostly Python (7 files), TypeScript (3) and shell (1). Work enters through 2 doors; the busiest is sprite-motion-mcp, which reaches 1 part. People run sprite-motion-mcp.",
+  "derived": "7 parts, mostly Python (7 files), TypeScript (3), JavaScript (1) and shell (1). Work enters through 2 doors; the busiest is sprite-motion-mcp, which reaches 1 part. People run sprite-motion-mcp.",
   "doors": [
     {
       "checks": [],
@@ -72,12 +99,12 @@
   "edges": [],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-05T18:37:43.526Z",
+  "generatedAt": "2026-12-06T04:52:23.084Z",
   "limits": [
     "3 writes and 3 reads use paths built at run time and are not named here.",
     "5 writes and 4 reads go to a path their caller passes, not to this repository.",
     "3 commands are built at run time and not followed.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": "package.json#sprite-motion-mcp",
   "partLabels": {
@@ -86,12 +113,16 @@
     "pipeline": "pipeline",
     "poses": "poses",
     "root": "the repository root",
-    "src": "src"
+    "src": "src",
+    "test": "test"
   },
-  "parts": 6,
+  "parts": 7,
   "readers": [],
   "repo": "mcp-tool-shop-org/sprite-motion-mcp",
   "sequences": [],
+  "spawnTested": [
+    "src"
+  ],
   "startDoor": "package.json#sprite-motion-mcp",
   "startHere": [
     "src/index.ts",
@@ -100,18 +131,26 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 0,
+  "testFiles": 1,
   "testedBy": {
     "pipeline": 0,
-    "src": 0
+    "src": 1
   },
+  "testedCodeParts": 2,
   "unnamedWrites": 3,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],
-  "untested": [],
+  "untested": [
+    {
+      "part": "pipeline",
+      "partLabel": "pipeline",
+      "testedBy": 0
+    }
+  ],
   "untestedNote": [
-    "No test files were found by name."
+    "src is touched by tests only through a spawn: a test runs its files as a child process.",
+    "test/server.test.js runs in no workflow."
   ],
   "written": 0
 }

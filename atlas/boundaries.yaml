@@ -24,3 +24,7 @@ boundaries:
     globs:
       - .github/**
     role: config
+  - name: test
+    globs:
+      - test/**
+    role: test
