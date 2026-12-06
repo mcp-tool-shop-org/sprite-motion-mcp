@@ -1,14 +1,15 @@
 # sprite-motion-mcp: how it works
 
-Mapped at 2026-12-05 from commit 76aa4da by Atlas 1.28.0.
+Mapped at 2026-12-06 from commit 717973b by Atlas 1.28.0.
 
 ## What this is
 
-6 parts, mostly Python (7 files), TypeScript (3) and shell (1). Work enters through 2 doors; the busiest is sprite-motion-mcp, which reaches 1 part. People run sprite-motion-mcp.
+7 parts, mostly Python (7 files), TypeScript (3), JavaScript (1) and shell (1). Work enters through 2 doors; the busiest is sprite-motion-mcp, which reaches 1 part. People run sprite-motion-mcp.
 
-## What changed since the last map
+## What changed since 2026-12-05 (76aa4da)
 
-This is the first map.
+- test is a new part, drawn from `test/**`.
+- 1 file added and 4 changed content, across 3 parts.
 
 ## What comes in
 
@@ -39,7 +40,11 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 
 ## What no test touches
 
-No test files were found by name.
+- **pipeline** is imported by no test.
+
+src is touched by tests only through a spawn: a test runs its files as a child process.
+
+test/server.test.js runs in no workflow.
 
 ## Written but never read
 
@@ -68,6 +73,6 @@ Read those in order to follow one run of sprite-motion-mcp end to end.
 - 3 writes and 3 reads use paths built at run time and are not named here.
 - 5 writes and 4 reads go to a path their caller passes, not to this repository.
 - 3 commands are built at run time and not followed.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

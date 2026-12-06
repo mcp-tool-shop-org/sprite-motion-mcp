@@ -97,7 +97,23 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "test",
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     }
   ],
@@ -106,8 +122,18 @@
     "files": [
       {
         "commits": 1,
+        "lines": 24,
+        "path": ".github/workflows/atlas.yml"
+      },
+      {
+        "commits": 1,
         "lines": 11,
         "path": ".gitignore"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "CHANGELOG.md"
       },
       {
         "commits": 1,
@@ -115,14 +141,39 @@
         "path": "LICENSE"
       },
       {
-        "commits": 1,
-        "lines": 56,
+        "commits": 2,
+        "lines": 58,
         "path": "README.md"
       },
       {
         "commits": 1,
         "lines": 36,
         "path": "SECURITY.md"
+      },
+      {
+        "commits": 1,
+        "lines": 73,
+        "path": "atlas/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "atlas/boundaries.yaml"
+      },
+      {
+        "commits": 1,
+        "lines": 117,
+        "path": "atlas/page.json"
+      },
+      {
+        "commits": 1,
+        "lines": 291,
+        "path": "atlas/statistics.json"
+      },
+      {
+        "commits": 1,
+        "lines": 608,
+        "path": "atlas/structure.json"
       },
       {
         "commits": 1,
@@ -135,8 +186,8 @@
         "path": "package-lock.json"
       },
       {
-        "commits": 1,
-        "lines": 28,
+        "commits": 2,
+        "lines": 29,
         "path": "package.json"
       },
       {
@@ -215,8 +266,8 @@
         "path": "src/config.ts"
       },
       {
-        "commits": 1,
-        "lines": 220,
+        "commits": 2,
+        "lines": 259,
         "path": "src/index.ts"
       },
       {
@@ -226,18 +277,23 @@
       },
       {
         "commits": 1,
-        "lines": 17,
+        "lines": 132,
+        "path": "test/server.test.js"
+      },
+      {
+        "commits": 2,
+        "lines": 19,
         "path": "tsconfig.json"
       }
     ]
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions"
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-05T18:37:43.526Z",
+  "generatedAt": "2026-12-06T04:52:23.084Z",
   "generatedFrom": {
-    "commit": "76aa4da19203a64d9300eb2ff2b94b542346687c"
+    "commit": "717973b2a044e1dc3dafa4d65a61c0104cb82813"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -249,7 +305,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 8,
+    "appliedChangesetLimit": 8.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -258,16 +314,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-01T06:01:35-05:00",
-    "inScopeFiles": 32,
+    "headDate": "2026-12-05T23:50:49-05:00",
+    "inScopeFiles": 33,
     "pinnedStart": null,
-    "priorFloor": null,
-    "qualifyingCommits": 4,
+    "priorFloor": "fallen",
+    "qualifyingCommits": 7,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-04T11:01:35.000Z",
+    "since": "2026-06-09T04:50:49.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
