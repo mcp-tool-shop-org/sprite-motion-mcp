@@ -30,7 +30,10 @@ const REQUIRED_ROLES = [
   "upperLeg.R", "lowerLeg.R", "foot.R", "upperLeg.L", "lowerLeg.L", "foot.L",
 ];
 
-type Tool = { name: string; description: string; inputSchema: any; handler: (a: any) => Promise<any> };
+/** MCP tool behavior hints. All four are declared explicitly on every tool (no reliance on client
+ *  defaults) so a client reading tools/list gets a faithful, behavior-accurate picture of each tool. */
+type Hints = { readOnlyHint: boolean; destructiveHint: boolean; idempotentHint: boolean; openWorldHint: boolean };
+type Tool = { name: string; description: string; inputSchema: any; annotations: Hints; handler: (a: any) => Promise<any> };
 const S = (props: any, required: string[] = []) => ({ type: "object", properties: props, required });
 const str = (d: string) => ({ type: "string", description: d });
 const num = (d: string) => ({ type: "number", description: d });
@@ -52,6 +55,8 @@ const TOOLS: Tool[] = [
     name: "list_poses",
     description: "List the bundled combat key-poses (role-keyed, applicable to any tagged character via its roleMap).",
     inputSchema: S({}),
+    // Pure read of the bundled pose library — no subprocess, no file writes, no network.
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     handler: async () => {
       const poses = readdirSync(config.posesDir).filter((f) => f.endsWith(".json")).map((f) => {
         const d = JSON.parse(readFileSync(join(config.posesDir, f), "utf8"));
@@ -64,6 +69,9 @@ const TOOLS: Tool[] = [
     name: "load_rig",
     description: "Import a rigged GLB and report its armature (bones + world head/tail) so a roleMap can be confirmed (UNCERTAINTY_GATED: the auto-proposal must be human-confirmed).",
     inputSchema: S({ glb: str("absolute path to a rigged .glb") }, ["glb"]),
+    // Spawns Blender to inspect a GLB; reads the input and writes only throwaway scratch (never a
+    // caller-chosen path), so it is non-destructive; deterministic inspection; purely local (no network).
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     handler: async ({ glb }) => {
       const r = await blender("bones.py", ["--glb", glb, "--out", tmp("_load")], "load_rig");
       const bones = r.stdout.split("\n").filter((l) => /ARM=|^\s+bone_|\[mesh bbox\]/.test(l)).join("\n");
@@ -75,6 +83,9 @@ const TOOLS: Tool[] = [
     name: "decimate_mesh",
     description: "Decimate a dense TRELLIS mesh to a game-weight tri count WITH sliver cleanup (removes the ribbon/shard armor artifacts — measured fix).",
     inputSchema: S({ input: str("dense GLB"), out: str("output GLB"), targetTris: num("default 150000") }, ["input", "out"]),
+    // Spawns Blender and overwrites the caller's output GLB (destructive if `out` exists); the decimation
+    // is a deterministic geometric op, so re-running with the same args reproduces the same file; local.
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     handler: async ({ input, out, targetTris }) => {
       const r = await blender("decimate.py", ["--in", input, "--out", out, "--target", String(targetTris ?? 150000)], "decimate");
       return text(lines(r.stdout, /\[(before|after|clean|export)\]|DECIMATE OK/, r.code, r.stderr));
@@ -84,6 +95,10 @@ const TOOLS: Tool[] = [
     name: "rig_mesh",
     description: "Auto-rig a clean mesh via UniRig in WSL2 (skeleton + learned skin + merge). Returns <input>_rigged.glb.",
     inputSchema: S({ wslMeshPath: str("/mnt/-style WSL path to the input mesh GLB") }, ["wslMeshPath"]),
+    // Spawns WSL UniRig; writes *_skeleton.fbx / *_skin.fbx / *_rigged.glb (destructive, overwrites on
+    // re-run). It is a GENERATIVE learned rig (skeleton + learned skin), so it is NOT idempotent; the
+    // model runs locally in WSL (no network / open world).
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     handler: async ({ wslMeshPath }) => {
       const script = config.rigScriptWslPath || "/mnt/e/AI-Models/_wsl_rig_mesh.sh";
       const r = await wsl(script, [wslMeshPath], "rig_mesh");
@@ -95,6 +110,9 @@ const TOOLS: Tool[] = [
     name: "rigidify_skin",
     description: "Rigidify limb + torso armor skin (push verts toward the dominant bone) so rigid plate creases instead of melting under posing. Measured: posed jury 0/3 → 2/3.",
     inputSchema: S({ glb: str("rigged GLB"), out: str("output GLB"), factor: num("0..1, default 0.75") }, ["glb", "out"]),
+    // Spawns Blender and overwrites the caller's output GLB (destructive if `out` exists); the rigidify
+    // is a deterministic factor-based skin-weight op, so re-running with the same args reproduces it; local.
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     handler: async ({ glb, out, factor }) => {
       const r = await blender("clean_skin.py", ["--glb", glb, "--apply", "--rigidify", String(factor ?? 0.75), "--out", out], "rigidify");
       return text(lines(r.stdout, /elbow-band|\[clean\]|\[export\]|CLEAN DONE/, r.code, r.stderr));
@@ -109,6 +127,9 @@ const TOOLS: Tool[] = [
       pose: str("a bundled pose name: guard/idle/anticipation/strike/recovery/hurt"),
       roleRotations: { type: "object", description: "inline {role: [{axis:[x,y,z],deg}]} if not using a bundled pose" },
     }, ["char", "out", "roleMap"]),
+    // Spawns Blender and overwrites the caller's output GLB (destructive if `out` exists); applying a
+    // fixed set of world-axis rotations is deterministic, so re-running with the same args reproduces it; local.
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     handler: async ({ char, out, roleMap, pose, roleRotations }) => {
       let rr = roleRotations;
       if (pose && !rr) rr = JSON.parse(readFileSync(join(config.posesDir, `${pose}.json`), "utf8")).roleRotations;
@@ -126,6 +147,9 @@ const TOOLS: Tool[] = [
       placement: str("a sprite-motion.placement v4 JSON path (carries roleMap?, pose?, weapons[])"),
       weapons: { type: "object", description: "asset → weapon GLB path, e.g. {halberd:'/path/halberd.glb'}", additionalProperties: { type: "string" } },
     }, ["char", "out", "placement", "weapons"]),
+    // Spawns Blender and overwrites the caller's output GLB (destructive if `out` exists); the WYSIWYG
+    // placement (no auto-orientation) is deterministic, so re-running with the same args reproduces it; local.
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     handler: async ({ char, out, placement, weapons }) => {
       const wargs = Object.entries(weapons || {}).map(([k, v]) => `${k}=${v}`).join(",");
       const r = await blender("apply_placement.py", ["--char", char, "--placement", placement, "--weapons", wargs, "--out", out], "attach_weapon");
@@ -136,6 +160,9 @@ const TOOLS: Tool[] = [
     name: "render_turntable",
     description: "Render a lit N-view turntable of a GLB (grey ambient + 3-point) for inspection + the jury. view 0=front, 2=right, 4=back.",
     inputSchema: S({ glb: str("GLB"), outDir: str("output dir"), views: num("default 8"), size: num("default 768"), tag: str("filename tag") }, ["glb", "outDir"]),
+    // Spawns Blender and writes/overwrites PNG views into the output dir (destructive if they exist); the
+    // fixed-view, fixed-lighting render is deterministic, so re-running with the same args reproduces them; local.
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     handler: async ({ glb, outDir, views, size, tag }) => {
       const t = tag || "view"; const v = views ?? 8;
       const r = await blender("turntable.py", ["--glb", glb, "--out", outDir, "--views", String(v), "--size", String(size ?? 768), "--tag", t], "render");
@@ -149,6 +176,10 @@ const TOOLS: Tool[] = [
       image: str("test render PNG"), context: str("what the asset is"), checklist: str("defect categories to flag"),
       reference: str("a verified-clean render of the same character"), intended: str("intended features to never flag"),
     }, ["image", "context", "checklist"]),
+    // Spawns Python which queries external CLOUD-VISION LLMs (openWorldHint: true). It reads the render
+    // and prints a verdict but writes no files (non-destructive); the multi-model jury is non-deterministic,
+    // so it is NOT idempotent.
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     handler: async ({ image, context, checklist, reference, intended }) => {
       const args = ["--image", image, "--context", context, "--checklist", checklist,
         "--models", config.juryModels.join(","), "--canary", config.juryCanary, "--ollama", config.ollama];
@@ -170,6 +201,10 @@ const TOOLS: Tool[] = [
       roster: { type: "array", description: "[{name, char, roleMap, pose?, reference?, intended?}]", items: { type: "object" } },
       outDir: str("output dir"), checklist: str("defect checklist (has a default)"),
     }, ["roster", "outDir"]),
+    // Orchestrates Blender (writes posed GLBs + render PNGs, destructive) AND the Python cloud-vision jury
+    // per character, so it reaches external LLMs (openWorldHint: true). The jury gate is non-deterministic,
+    // so the run as a whole is NOT idempotent.
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     handler: async ({ roster, outDir, checklist }) => {
       mkdirSync(outDir, { recursive: true });
       const chk = checklist || "torn/melted/collapsed geometry at a bent joint; a detached limb; holes in the armor; not a coherent armored humanoid";
@@ -206,7 +241,7 @@ if (process.argv.includes("--selftest")) {
 
 const server = new Server({ name: "sprite-motion-mcp", version: "0.1.0" }, { capabilities: { tools: {} } });
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
-  tools: TOOLS.map((t) => ({ name: t.name, description: t.description, inputSchema: t.inputSchema })),
+  tools: TOOLS.map((t) => ({ name: t.name, description: t.description, inputSchema: t.inputSchema, annotations: t.annotations })),
 }));
 server.setRequestHandler(CallToolRequestSchema, async (req) => {
   const t = TOOLS.find((x) => x.name === req.params.name);
