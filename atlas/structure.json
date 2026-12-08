@@ -9,8 +9,20 @@
       "externals": 0,
       "files": [
         {
-          "hash": "010dd12e5530ddffdbd8c129a75af236dc1fa0ab97991078414b8ac90b0ecb9d",
+          "hash": "60489b02fbcc6636e0b9fe2deb4146bfd565b0822277e413907eadf762580e4f",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "09d5a995de9083d86662cbbcfd80a223d18ffb0badae3f5b7219fab8ea681228",
           "path": ".github/workflows/atlas.yml"
+        },
+        {
+          "hash": "dbac87e8caf5776aaa48b764ab319b1dc0e0bd3ddb2746b5bae64f639a8d2b15",
+          "path": ".github/workflows/ci.yml"
+        },
+        {
+          "hash": "781b70af9283a898528cc5387152bab73855df24e1a0ec90c1483b4c98d53f44",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -58,8 +70,8 @@
           "exports": [
             "apply_pose",
             "apply_role_pose",
-            "arg",
             "co",
+            "main",
             "place",
             "place_on_hand",
             "place_v4",
@@ -69,96 +81,308 @@
             {
               "in": "_import_weapon",
               "kind": "except",
-              "line": 52
+              "line": 66
             },
             {
               "in": "rig_character",
               "kind": "except",
-              "line": 268
+              "line": 276
             }
           ],
-          "hash": "93fe6ce6feb90e017298399de02bfc18663236d3d81840e5248c14bd978d12e3",
+          "hash": "a724f671652af79fface510db88eccff44438f269b80952811910652442e1afa",
+          "importsFiles": [
+            "pipeline/pure_helpers.py"
+          ],
           "path": "pipeline/apply_placement.py"
         },
         {
           "exports": [
-            "arg",
-            "render"
+            "main"
           ],
           "failurePaths": [
             {
+              "in": "main",
               "kind": "except",
-              "line": 40
+              "line": 55
             },
             {
+              "in": "main",
               "kind": "except",
-              "line": 58
+              "line": 73
             }
           ],
-          "hash": "df16ecc812f9031b59816349bce36d48543501615c5b0f4b2b9efbf461cd8fdc",
+          "hash": "a940a6b806765a5c22527592967d310bb6ac26a462ce4afb7ee8950c3026c627",
+          "importsFiles": [
+            "pipeline/pure_helpers.py"
+          ],
           "path": "pipeline/bones.py"
         },
         {
           "exports": [
-            "arg",
-            "has"
+            "main"
           ],
-          "hash": "8cb2f93182a6d66afdfe6fbf8d7220128c8fcee34f4a8bbb2c39ad719094accd",
+          "failurePaths": [
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 33
+            }
+          ],
+          "hash": "3fec4236d80b09802313d6815e22ddbdb0fa136540a318b438496a8b2039e00a",
+          "importsFiles": [
+            "pipeline/pure_helpers.py"
+          ],
           "path": "pipeline/clean_skin.py"
         },
         {
           "exports": [
-            "arg"
+            "main"
           ],
-          "hash": "3954a285e9d54da15186e7427fcfb9bc134ac50892ee33da46999be998243de0",
+          "hash": "0e79afba0c37b63869f09276e348e7fa0b70ef2a01475a3e2f7ef2064631eed5",
+          "importsFiles": [
+            "pipeline/pure_helpers.py"
+          ],
           "path": "pipeline/decimate.py"
         },
         {
           "exports": [
             "b64",
-            "call",
+            "call_juror",
+            "main",
             "prompt"
           ],
           "failurePaths": [
             {
-              "in": "call",
+              "in": "call_juror",
               "kind": "except",
-              "line": 61
+              "line": 84
+            },
+            {
+              "kind": "raise",
+              "line": 125
             }
           ],
-          "hash": "c0f605f263fdf601c0a3c0c818401e3300dbd67da9b9ce96cbcd3ef1636a59bc",
+          "hash": "c7ee281627b19198225df32553a6d869b5182b70212fb539819099dea635e574",
+          "importsFiles": [
+            "pipeline/pure_helpers.py"
+          ],
           "path": "pipeline/jury.py"
         },
         {
           "exports": [
             "aff",
             "handpos",
+            "load_skeleton",
+            "main",
             "pivot",
             "rot",
             "search",
-            "solve",
-            "visit"
+            "solve"
           ],
-          "hash": "a1df4472af06d02225e9580ad8b169d46f6ce0451433ac25ff301dbf7d838e1f",
+          "failurePaths": [
+            {
+              "kind": "raise",
+              "line": 149
+            }
+          ],
+          "hash": "939b799be1a4b0e342e4c7659c8d4b1498d11efd9fc77e86ade13603fa5c78f3",
+          "importsFiles": [
+            "pipeline/pure_helpers.py"
+          ],
           "path": "pipeline/posesolve.py"
         },
         {
           "exports": [
-            "arg",
-            "render",
-            "sun"
+            "build_jury_prompt",
+            "compute_decimate_ratio",
+            "mat4_affine",
+            "mat4_identity",
+            "mat4_mul",
+            "mat4_pivot",
+            "mat4_vec3",
+            "normalize_axis",
+            "normalize_role_delta_steps",
+            "parse_cli_arg",
+            "parse_juror_response",
+            "parse_weapons_cli",
+            "rotation_matrix_3x3",
+            "safe_output_stem",
+            "solve_fk",
+            "tally_jury_verdict",
+            "topo_sort_bones",
+            "validate_ollama_url",
+            "validate_v4_root_transform"
           ],
           "failurePaths": [
             {
-              "kind": "except",
-              "line": 63
+              "in": "parse_cli_arg",
+              "kind": "raise",
+              "line": 27
             },
             {
+              "in": "safe_output_stem",
+              "kind": "raise",
+              "line": 34
+            },
+            {
+              "in": "safe_output_stem",
+              "kind": "raise",
+              "line": 36
+            },
+            {
+              "in": "safe_output_stem",
+              "kind": "raise",
+              "line": 38
+            },
+            {
+              "in": "parse_weapons_cli",
+              "kind": "raise",
+              "line": 45
+            },
+            {
+              "in": "parse_weapons_cli",
+              "kind": "raise",
+              "line": 53
+            },
+            {
+              "in": "parse_weapons_cli",
+              "kind": "raise",
+              "line": 57
+            },
+            {
+              "in": "_as_finite_float",
+              "kind": "raise",
+              "line": 64
+            },
+            {
+              "in": "_as_finite_float",
+              "kind": "raise",
+              "line": 67
+            },
+            {
+              "in": "normalize_axis",
+              "kind": "raise",
+              "line": 74
+            },
+            {
+              "in": "normalize_axis",
+              "kind": "raise",
+              "line": 80
+            },
+            {
+              "in": "normalize_role_delta_steps",
+              "kind": "raise",
+              "line": 94
+            },
+            {
+              "in": "normalize_role_delta_steps",
+              "kind": "raise",
+              "line": 98
+            },
+            {
+              "in": "visit",
+              "kind": "raise",
+              "line": 175
+            },
+            {
+              "in": "visit",
+              "kind": "raise",
+              "line": 180
+            },
+            {
+              "in": "solve_fk",
+              "kind": "raise",
+              "line": 206
+            },
+            {
+              "in": "solve_fk",
+              "kind": "raise",
+              "line": 208
+            },
+            {
+              "in": "validate_v4_root_transform",
+              "kind": "raise",
+              "line": 234
+            },
+            {
+              "in": "validate_v4_root_transform",
+              "kind": "raise",
+              "line": 238
+            },
+            {
+              "in": "validate_v4_root_transform",
+              "kind": "raise",
+              "line": 240
+            },
+            {
+              "in": "validate_v4_root_transform",
+              "kind": "raise",
+              "line": 252
+            },
+            {
+              "in": "validate_v4_root_transform",
+              "kind": "raise",
+              "line": 255
+            },
+            {
+              "in": "compute_decimate_ratio",
+              "kind": "raise",
+              "line": 262
+            },
+            {
+              "in": "compute_decimate_ratio",
+              "kind": "raise",
+              "line": 264
+            },
+            {
+              "in": "validate_ollama_url",
+              "kind": "raise",
+              "line": 271
+            },
+            {
+              "in": "validate_ollama_url",
+              "kind": "raise",
+              "line": 273
+            },
+            {
+              "in": "validate_ollama_url",
+              "kind": "raise",
+              "line": 276
+            },
+            {
+              "in": "parse_juror_response",
               "kind": "except",
-              "line": 68
+              "line": 327
             }
           ],
-          "hash": "383d58705c599d8803b1f24234111c38f6cac40e13b3e0a3cffad78a355e7bd6",
+          "hash": "9a094b53ad1ca1652ae955355cc32afeda320e23aaf54c261ebc446c4c5c4dfe",
+          "path": "pipeline/pure_helpers.py"
+        },
+        {
+          "exports": [
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 33
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 82
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 87
+            }
+          ],
+          "hash": "9c51378136be58572400186ed5c84cff8cf19d7d203b7800ba2f5e53654c6067",
+          "importsFiles": [
+            "pipeline/pure_helpers.py"
+          ],
           "path": "pipeline/turntable.py"
         },
         {
@@ -174,17 +398,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 4,
+          "reads": 6,
           "where": [
             "caller"
           ],
-          "writes": 4
+          "writes": 3
         }
       ],
-      "outsideReads": 4,
-      "outsideWrites": 4,
+      "outsideReads": 6,
+      "outsideWrites": 3,
       "role": "code",
-      "testedBy": 0,
+      "testRunners": [
+        "unittest"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
@@ -239,7 +466,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b5ec685b07939d509a73eea9eecddd75d8fa03f3469d4a1a9713df446b0978f0",
+          "hash": "f81af6c3451ef7b8ad5556f4339007b49ed32ef7efeaaca716950633ac2f069c",
           "path": ".gitignore"
         },
         {
@@ -247,28 +474,60 @@
           "path": "CHANGELOG.md"
         },
         {
+          "hash": "f885ba3389a2b4b8e4f72c70ab5541d0ae87f9d973238939a49faf409f9a6109",
+          "path": "CONTRIBUTING.md"
+        },
+        {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
         {
-          "hash": "2adc412a2f6cab2029cee24dac69589ebfc4ce012cd991059968bcf2a2762a90",
+          "hash": "4bf1862decc68e8ac0171683202b66c9e49f6466f7a17c9f56c90cc5bd333aa1",
           "path": "README.md"
         },
         {
-          "hash": "1aee2524b0f5be204310a0ff42e5139ac2056f1b28f024df270cd575b0e80fdc",
+          "hash": "4b45f2f642af76996f33fdfb4c2e9ed8593fd51b54eee9e822fa96e5c75b24e2",
           "path": "SECURITY.md"
         },
         {
-          "hash": "9521aadfb308018dce02d12c1b96424be1c2438b8ee49db072b2c43a2597d103",
+          "hash": "8869fb2145076c898302f973adf5a25e87e6a975e05ee6ba07e3b5b2e2dcc152",
           "path": "package-lock.json"
         },
         {
-          "hash": "d8b2a8bef2ec583ba8a07ff99ef2e931e34612c4ed85472d9da24195e327e740",
+          "hash": "8b2c258b889096ab7928e7a628d199f86682958d5c230c85d68f554bda6e7092",
           "path": "package.json"
         },
         {
           "hash": "5522bd1d32d27b0a748fdc98065517aee026e4fa87d47ece5c8b18d1ccd78b23",
           "path": "tsconfig.json"
+        },
+        {
+          "hash": "f81c4926e391c17aea8ad807697a4c597c15b303a8aa6ccb60e52627e3d6f272",
+          "path": "tsconfig.test.json"
+        },
+        {
+          "hash": "e9ae92a53caf71a7fd50e9e25db5a029c8eb2b93ee1a0229c0e9bc52279491a9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "vitest.config.ts"
         }
       ],
       "globs": [
@@ -278,54 +537,32 @@
       "name": "root",
       "origin": "authored",
       "role": "config",
-      "testedBy": 0,
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 3,
+      "dynamicReads": 5,
       "dynamicSpawns": 3,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 3,
+      "dynamicWrites": 4,
       "entryPoints": [
         "src/index.ts"
       ],
       "externals": 0,
       "files": [
         {
-          "hash": "84f8e1b09502c1e839bf35df8d14becaa1f6b8f3b4f0c8019c41a1cf714264fe",
+          "exports": [
+            "resolveConfig"
+          ],
+          "hash": "89060352190891c3a64262e166aca16b62855958bd92836fe6842b0c5dd29797",
           "path": "src/config.ts"
         },
         {
-          "entry": "S",
-          "entryRule": 1,
-          "failurePaths": [
-            {
-              "in": "parseVerdict",
-              "kind": "catch",
-              "line": 50
-            },
-            {
-              "kind": "catch",
-              "line": 250
-            }
-          ],
-          "hash": "78be817405ce93ab0c0e062fa363749b2f8ddd7d4c844a0dd377585af399b976",
+          "hash": "b23c0e861383a83cc6152839a9f84a513b10e5ffcae12c0b763f626f55f6bd64",
           "importNames": [
             {
               "form": "import",
               "line": 14,
-              "names": [
-                {
-                  "name": "Server"
-                }
-              ],
-              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
-              "specifier": "@modelcontextprotocol/sdk/server/index.js",
-              "typeOnly": false
-            },
-            {
-              "form": "import",
-              "line": 15,
               "names": [
                 {
                   "name": "StdioServerTransport"
@@ -334,26 +571,10 @@
               "purl": "pkg:npm/%40modelcontextprotocol/sdk",
               "specifier": "@modelcontextprotocol/sdk/server/stdio.js",
               "typeOnly": false
-            },
-            {
-              "form": "import",
-              "line": 16,
-              "names": [
-                {
-                  "name": "CallToolRequestSchema"
-                },
-                {
-                  "name": "ListToolsRequestSchema"
-                }
-              ],
-              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
-              "specifier": "@modelcontextprotocol/sdk/types.js",
-              "typeOnly": false
             }
           ],
           "importsFiles": [
-            "src/config.ts",
-            "src/run.ts"
+            "src/server.ts"
           ],
           "packages": [
             {
@@ -361,8 +582,7 @@
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
-          "path": "src/index.ts",
-          "sequences": []
+          "path": "src/index.ts"
         },
         {
           "exports": [
@@ -383,6 +603,97 @@
             "src/config.ts"
           ],
           "path": "src/run.ts"
+        },
+        {
+          "exports": [
+            "createServer",
+            "dispatchTool",
+            "formatSelftest",
+            "runSelftest"
+          ],
+          "failurePaths": [
+            {
+              "in": "dispatchTool",
+              "kind": "catch",
+              "line": 480
+            }
+          ],
+          "hash": "302ca1e57deb9dc4c2fa27c2d26d76f0513f68b2d512f63eeef4caf10b9fdde0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "Server"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/server/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "CallToolRequestSchema"
+                },
+                {
+                  "name": "ListToolsRequestSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/types.js",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/config.ts",
+            "src/run.ts",
+            "src/validators.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            }
+          ],
+          "path": "src/server.ts"
+        },
+        {
+          "exports": [
+            "assertSafeName",
+            "buildPlacementPayload",
+            "isPlainObject",
+            "parseVerdict",
+            "resolveWithinDir",
+            "validateAxisDegStep",
+            "validateNonEmptyString",
+            "validateOllamaUrl",
+            "validatePoseData",
+            "validateRigidifyFactor",
+            "validateRoleMap",
+            "validateRoleRotations",
+            "validateTargetTris",
+            "validateTurntableParams",
+            "validateWeaponsMap",
+            "validateWslPath"
+          ],
+          "failurePaths": [
+            {
+              "in": "validateOllamaUrl",
+              "kind": "catch",
+              "line": 258
+            },
+            {
+              "in": "parseVerdict",
+              "kind": "catch",
+              "line": 285
+            }
+          ],
+          "hash": "6ab2d5649a2d1dc386ab57592dd30a5f4b0ef50ddb6c6712f4d6f8d290690731",
+          "path": "src/validators.ts"
         }
       ],
       "frameworks": [
@@ -394,30 +705,112 @@
       "importConfidence": "full",
       "name": "src",
       "origin": "authored",
-      "outsidePlaces": [
-        {
-          "reads": 0,
-          "where": [
-            "caller"
-          ],
-          "writes": 1
-        }
-      ],
-      "outsideWrites": 1,
       "role": "code",
-      "testedBy": 1,
-      "testedThroughSpawn": true,
+      "testRunners": [
+        "node --test",
+        "unittest",
+        "vitest"
+      ],
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
       "dynamicReads": 0,
-      "dynamicSpawns": 0,
-      "dynamicSpawnsInTests": 0,
+      "dynamicSpawns": 1,
+      "dynamicSpawnsInTests": 1,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
       "files": [
         {
+          "exports": [
+            "TestOneInput"
+          ],
+          "failurePaths": [
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 53
+            }
+          ],
+          "hash": "e7d487d792c3705ad803568ea4c1d0551f6df04dc383c9fd1884f9fac5985a59",
+          "importsFiles": [
+            "pipeline/pure_helpers.py"
+          ],
+          "path": "fuzz/fuzz_jury.py"
+        },
+        {
+          "exports": [
+            "TestOneInput"
+          ],
+          "failurePaths": [
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 33
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 40
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 47
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 65
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 86
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 94
+            }
+          ],
+          "hash": "f9fec542ff3ffda37a0e16114b661a6f746da7c0a9620f5ca65ce6b40dfaf751",
+          "importsFiles": [
+            "pipeline/pure_helpers.py"
+          ],
+          "path": "fuzz/fuzz_placement.py"
+        },
+        {
+          "exports": [
+            "TestOneInput"
+          ],
+          "failurePaths": [
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 33
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 52
+            },
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 64
+            }
+          ],
+          "hash": "6df0354a988e97b7d2d147d35e4301a2a08795ce5f919bb5f66d8513aa1e086f",
+          "importsFiles": [
+            "pipeline/pure_helpers.py"
+          ],
+          "path": "fuzz/fuzz_posesolve.py"
+        },
+        {
+          "entry": "withClient",
+          "entryRule": 1,
           "hash": "9dd5c58ce393ee937ceaca462e7443f237d40a95065e7ee807625819734315b1",
           "importNames": [
             {
@@ -452,21 +845,147 @@
             }
           ],
           "path": "test/server.test.js",
+          "sequences": [],
           "spawns": [
             "src/index.ts"
           ],
           "testFramework": "node --test"
+        },
+        {
+          "hash": "487fc429cd4edd67349a6bf0bb29b06619e1531473bf6a76bc7e017ce90669eb",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/config.ts",
+            "src/validators.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/property.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "a88f35589b66653bf7b014e43a487e2ac280b628c1cfb19d3fbb2722c54e0883",
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "testFramework": "unittest"
+        },
+        {
+          "hash": "6cc27a02e6ba61540d7af0e91894281644877f1f07aa01b29fc3abe8d7d0f711",
+          "importOrder": [
+            "pipeline/jury.py",
+            "pipeline/posesolve.py",
+            "pipeline/pure_helpers.py",
+            "pipeline/apply_placement.py"
+          ],
+          "importsFiles": [
+            "pipeline/apply_placement.py",
+            "pipeline/jury.py",
+            "pipeline/posesolve.py",
+            "pipeline/pure_helpers.py"
+          ],
+          "path": "tests/test_pipeline.py",
+          "pytestStyle": true,
+          "testFramework": "unittest"
+        },
+        {
+          "hash": "8988b02df39cf8b98b8ea5bbf5eb3d24c98a862c633140484b9071349bbe298a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/config.ts",
+            "src/server.ts",
+            "src/validators.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/validators.test.ts",
+          "testFramework": "vitest"
         }
       ],
       "globs": [
-        "test/**"
+        "fuzz/**",
+        "test/**",
+        "tests/**"
       ],
       "importConfidence": "full",
       "name": "test",
       "origin": "authored",
       "role": "test",
+      "testRunners": [
+        "node --test",
+        "unittest",
+        "vitest"
+      ],
       "testedBy": 0,
-      "unresolvedSites": 0
+      "unresolvedNamed": [
+        {
+          "path": "tests/test_fuzz_corpus.py",
+          "specifier": null,
+          "why": "dynamic"
+        }
+      ],
+      "unresolvedSites": 1
     }
   ],
   "doors": [
@@ -568,6 +1087,356 @@
       "usesWorkflowToken": false
     },
     {
+      "checksCount": 1,
+      "commands": [
+        {
+          "dir": "",
+          "job": "node",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install dependencies"
+        },
+        {
+          "dir": "",
+          "job": "node",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit dependencies"
+        },
+        {
+          "dir": "",
+          "job": "node",
+          "programs": [
+            "npm"
+          ],
+          "step": "Typecheck & selftest"
+        },
+        {
+          "dir": "",
+          "job": "node",
+          "programs": [
+            "npm"
+          ],
+          "step": "Run unit, integration & property tests"
+        },
+        {
+          "dir": "",
+          "job": "node",
+          "programs": [
+            "npx"
+          ],
+          "step": "Atlas boundary check"
+        },
+        {
+          "dir": "",
+          "job": "python",
+          "programs": [
+            "python"
+          ],
+          "step": "Run Python unit & fuzz corpus tests"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/ci.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "node",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "Setup Node.js",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "python",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "3.12",
+                  "range": ">=3.12.0 <3.13.0-0"
+                }
+              ],
+              "step": "Setup Python",
+              "uses": "actions/setup-python",
+              "version": "3.12"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [
+        {
+          "job": "node",
+          "path": "tsconfig.test.json"
+        }
+      ],
+      "name": "CI",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "pipeline",
+          "depth": 1,
+          "enters": {
+            "file": "pipeline/jury.py",
+            "from": "tests/test_pipeline.py"
+          },
+          "files": 4
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "built": true,
+          "directory": true,
+          "job": "node",
+          "matched": true,
+          "path": "src/",
+          "runKind": "executes",
+          "via": "tsc tsconfig.json"
+        },
+        {
+          "job": "node",
+          "path": "src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "job": "node",
+          "path": "test/server.test.js",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "python",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "executes",
+          "via": "unittest"
+        },
+        {
+          "job": "node",
+          "matched": true,
+          "path": "tests/property.test.ts",
+          "runKind": "executes",
+          "via": "tsc tsconfig.test.json"
+        },
+        {
+          "job": "node",
+          "matched": true,
+          "path": "tests/validators.test.ts",
+          "runKind": "executes",
+          "via": "tsc tsconfig.test.json"
+        },
+        {
+          "job": "node",
+          "matched": true,
+          "path": "vitest.config.ts",
+          "runKind": "checks",
+          "via": "tsc tsconfig.test.json"
+        }
+      ],
+      "runsCount": 7,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "files": 1,
+          "job": "node",
+          "runner": "node --test",
+          "step": "Run unit, integration & property tests",
+          "through": [
+            "npm test"
+          ]
+        },
+        {
+          "config": "vitest.config.ts",
+          "files": 2,
+          "job": "node",
+          "runner": "vitest",
+          "step": "Run unit, integration & property tests",
+          "through": [
+            "npm test"
+          ]
+        },
+        {
+          "files": 4,
+          "job": "python",
+          "runner": "unittest",
+          "step": "Run Python unit & fuzz corpus tests"
+        }
+      ],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request"
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths": [
+            ".github/workflows/ci.yml",
+            "fuzz/**",
+            "package-lock.json",
+            "package.json",
+            "pipeline/**",
+            "poses/**",
+            "src/**",
+            "test/**",
+            "tests/**",
+            "tsconfig.json",
+            "tsconfig.test.json",
+            "vitest.config.ts"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node",
+        "actions/setup-python"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "37 18 * * 4",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
@@ -582,7 +1451,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 3
+          "files": 5
         }
       ],
       "readers": [],
@@ -610,13 +1479,82 @@
       "usesWorkflowToken": false
     }
   ],
-  "edges": [],
+  "edges": [
+    {
+      "from": "test",
+      "kind": "file",
+      "to": "pipeline"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "kind": "file",
+      "to": "src"
+    }
+  ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "717973b2a044e1dc3dafa4d65a61c0104cb82813",
-    "tracked": 28
+    "commit": "5e5e15bc2e319d19abcafb62fa2e66569d3cf3a5",
+    "tracked": 44
   },
-  "landings": [],
+  "landings": [
+    {
+      "readers": [
+        {
+          "by": "tests/test_pipeline.py",
+          "call": "glob",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "poses",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_pipeline.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "poses/*.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tsconfig.test.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "tsconfig.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "tsconfig.test.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tsconfig.test.json",
+          "call": "literal",
+          "confidence": "text"
+        }
+      ],
+      "target": "vitest.config.ts",
+      "writers": []
+    }
+  ],
   "manifests": [
     {
       "name": "@mcptoolshop/sprite-motion-mcp",
@@ -652,10 +1590,30 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
       "range": "^5.5.0",
       "version": "5.9.3",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "package-lock.json"
     }
   ],
@@ -663,9 +1621,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 1,
-  "testsNotRun": [
-    "test/server.test.js"
-  ],
+  "testFiles": 6,
   "unassigned": []
 }

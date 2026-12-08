@@ -5,34 +5,114 @@
     "poses/",
     "root"
   ],
-  "breaks": [],
+  "breaks": [
+    {
+      "doors": 1,
+      "importedBy": [
+        "test"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "pipeline",
+      "partLabel": "pipeline"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [
+        "test"
+      ],
+      "kind": "part",
+      "name": "src",
+      "partLabel": "src"
+    }
+  ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 16,
       "assigned": 0,
-      "changed": 4,
+      "changed": 15,
       "moved": 0,
-      "parts": 3,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "part",
-        "sentence": "test is a new part, drawn from `test/**`.",
+        "kind": "import-added",
+        "sentence": "test now imports pipeline.",
         "subjects": [
-          "test"
+          "test",
+          "pipeline"
         ]
       },
       {
+        "kind": "import-added",
+        "sentence": "test now imports src.",
+        "subjects": [
+          "test",
+          "src"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI (.github/workflows/ci.yml) is a new door. It starts on a pull request to main; on a push to main touching 12 paths; or by hand. It runs src/index.ts, test/server.test.js, tests/ and 2 more. It builds src/. It checks vitest.config.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "src/",
+          "src/index.ts",
+          "test/server.test.js",
+          "tests/",
+          "tests/property.test.ts",
+          "tests/validators.test.ts",
+          "vitest.config.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 18 * * 4`), Thursday at 18:37 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "poses/ is now read by tests/test_pipeline.py.",
+        "subjects": [
+          "poses/",
+          "tests/test_pipeline.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "poses/*.json is now read by tests/test_pipeline.py.",
+        "subjects": [
+          "poses/*.json",
+          "tests/test_pipeline.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "tsconfig.json is now read by tsconfig.test.json.",
+        "subjects": [
+          "tsconfig.json",
+          "tsconfig.test.json"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 2 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "1 file added and 4 changed content, across 3 parts.",
+        "sentence": "16 files added and 15 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "76aa4da19203a64d9300eb2ff2b94b542346687c",
-      "generatedAt": "2026-12-05T18:37:43.526Z"
+      "commit": "717973b2a044e1dc3dafa4d65a61c0104cb82813",
+      "generatedAt": "2026-12-06T04:52:23.084Z"
     },
     "unchanged": false
   },
@@ -41,35 +121,60 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "717973b2a044e1dc3dafa4d65a61c0104cb82813",
+  "commit": "5e5e15bc2e319d19abcafb62fa2e66569d3cf3a5",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly Python (7 files), TypeScript (3), JavaScript (1) and shell (1). Work enters through 2 doors; the busiest is sprite-motion-mcp, which reaches 1 part. People run sprite-motion-mcp.",
+  "derived": "7 parts, mostly Python (13 files), TypeScript (8), JavaScript (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. People run sprite-motion-mcp.",
   "doors": [
     {
-      "checks": [],
-      "checksCount": 0,
+      "builds": [
+        "src/"
+      ],
+      "checks": [
+        "vitest.config.ts"
+      ],
+      "checksCount": 1,
       "checksMore": 0,
-      "file": "package.json",
-      "id": "package.json#sprite-motion-mcp",
-      "kind": "command",
+      "file": ".github/workflows/ci.yml",
+      "id": ".github/workflows/ci.yml",
       "landings": [],
-      "name": "sprite-motion-mcp",
+      "name": "CI",
       "pushes": false,
       "reach": [
         {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "src",
           "depth": 0,
-          "files": 3
+          "files": 5
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "pipeline",
+          "depth": 1,
+          "files": 4
         }
       ],
       "runs": [
-        "src/index.ts"
+        "src/index.ts",
+        "test/server.test.js",
+        "tests/"
       ],
-      "runsCount": 1,
+      "runsCount": 3,
       "runsMore": 0,
       "sends": [],
       "stages": [],
-      "triggers": []
+      "triggers": [
+        "on a pull request to main",
+        "on a push to main touching 12 paths",
+        "or by hand"
+      ]
     },
     {
       "checks": [],
@@ -91,6 +196,55 @@
         "on a push to main except when only **/*.md changes",
         "or by hand"
       ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`37 18 * * 4`), Thursday at 18:37 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "package.json",
+      "id": "package.json#sprite-motion-mcp",
+      "kind": "command",
+      "landings": [],
+      "name": "sprite-motion-mcp",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 5
+        }
+      ],
+      "runs": [
+        "src/index.ts"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
     }
   ],
   "duplicates": [],
@@ -99,14 +253,15 @@
   "edges": [],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-06T04:52:23.084Z",
+  "generatedAt": "2026-12-08T22:12:53.199Z",
   "limits": [
-    "3 writes and 3 reads use paths built at run time and are not named here.",
-    "5 writes and 4 reads go to a path their caller passes, not to this repository.",
-    "3 commands are built at run time and not followed.",
+    "1 import could not be resolved: `tests/test_fuzz_corpus.py` imports a path built at run time.",
+    "4 writes and 5 reads use paths built at run time and are not named here.",
+    "3 writes and 6 reads go to a path their caller passes, not to this repository.",
+    "4 commands are built at run time and not followed, 1 of them in tests.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
-  "mainDoor": "package.json#sprite-motion-mcp",
+  "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
     ".github": ".github",
     "docs": "docs",
@@ -120,37 +275,27 @@
   "readers": [],
   "repo": "mcp-tool-shop-org/sprite-motion-mcp",
   "sequences": [],
-  "spawnTested": [
-    "src"
-  ],
-  "startDoor": "package.json#sprite-motion-mcp",
+  "startDoor": ".github/workflows/ci.yml",
   "startHere": [
+    ".github/workflows/ci.yml",
     "src/index.ts",
+    "src/server.ts",
     "src/run.ts",
     "src/config.ts"
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 1,
+  "testFiles": 6,
   "testedBy": {
-    "pipeline": 0,
-    "src": 1
+    "pipeline": 1,
+    "src": 3
   },
   "testedCodeParts": 2,
-  "unnamedWrites": 3,
+  "unnamedWrites": 4,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],
-  "untested": [
-    {
-      "part": "pipeline",
-      "partLabel": "pipeline",
-      "testedBy": 0
-    }
-  ],
-  "untestedNote": [
-    "src is touched by tests only through a spawn: a test runs its files as a child process.",
-    "test/server.test.js runs in no workflow."
-  ],
+  "untested": [],
+  "untestedNote": [],
   "written": 0
 }

@@ -1,4 +1,11 @@
-# Security
+# Security Policy
+
+## Supported Versions
+
+| Version | Supported |
+|---------|-----------|
+| 0.1.x   | Yes       |
+| < 0.1.0 | No        |
 
 ## Threat model
 
@@ -30,7 +37,30 @@ store credentials, accept inbound connections, or publish/push anything.
 - WSL UniRig runs with your WSL user's privileges; the rig script path is configurable
   (`SPRITE_MOTION_RIG_WSL`) and should point only at the audited bundled/staged script.
 
-## Reporting
+## Reporting a Vulnerability
 
-Open a private security advisory on the repository, or contact the maintainer
-(64996768+mcp-tool-shop@users.noreply.github.com).
+If you discover a security vulnerability in `sprite-motion-mcp`, please report it privately:
+
+1. **Do not** open a public issue.
+2. Report privately via [GitHub Security Advisories](https://github.com/mcp-tool-shop-org/sprite-motion-mcp/security/advisories/new)
+   or by email at **64996768+mcp-tool-shop@users.noreply.github.com**.
+3. Include:
+   - Description of the vulnerability
+   - Steps to reproduce
+   - Version affected
+   - Potential impact
+
+### Response timeline
+
+| Action | Target |
+|--------|--------|
+| Acknowledge report | 48 hours |
+| Assess severity | 7 days |
+| Release fix (critical issues expedited) | 30 days |
+| Coordinated public disclosure | Within 90 days (or upon fix release) |
+
+### Disclosure policy
+
+- Please allow up to 90 days for a coordinated fix and advisory before public disclosure.
+- Reporters are credited in the changelog/advisory unless anonymity is requested.
+- We will not pursue legal action against good-faith security researchers.

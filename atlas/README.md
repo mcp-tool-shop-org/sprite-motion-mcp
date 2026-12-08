@@ -1,36 +1,51 @@
 # sprite-motion-mcp: how it works
 
-Mapped at 2026-12-06 from commit 717973b by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit 5e5e15b by Atlas 1.28.0.
 
 ## What this is
 
-7 parts, mostly Python (7 files), TypeScript (3), JavaScript (1) and shell (1). Work enters through 2 doors; the busiest is sprite-motion-mcp, which reaches 1 part. People run sprite-motion-mcp.
+7 parts, mostly Python (13 files), TypeScript (8), JavaScript (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. People run sprite-motion-mcp.
 
-## What changed since 2026-12-05 (76aa4da)
+## What changed since 2026-12-06 (717973b)
 
-- test is a new part, drawn from `test/**`.
-- 1 file added and 4 changed content, across 3 parts.
+- test now imports pipeline.
+- test now imports src.
+- CI (.github/workflows/ci.yml) is a new door. It starts on a pull request to main; on a push to main touching 12 paths; or by hand. It runs src/index.ts, test/server.test.js, tests/ and 2 more. It builds src/. It checks vitest.config.ts.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`37 18 * * 4`), Thursday at 18:37 UTC; or by hand. It runs no file this map can see.
+- poses/ is now read by tests/test_pipeline.py.
+- poses/*.json is now read by tests/test_pipeline.py.
+- tsconfig.json is now read by tsconfig.test.json.
+- And 2 more new writers and readers of places.
+- 16 files added and 15 changed content, across 5 parts.
 
 ## What comes in
 
-1. **sprite-motion-mcp** (a command people run). Runs src/index.ts.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs src/index.ts, test/server.test.js and tests/; builds src/; checks vitest.config.ts.
 2. **Atlas.** On a pull request to main except when only **/*.md changes; on a push to main except when only **/*.md changes; or by hand. Runs no file this map can see.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 18 * * 4`), Thursday at 18:37 UTC; or by hand. Runs no file this map can see.
+4. **sprite-motion-mcp** (a command people run). Runs src/index.ts.
 
-## What happens through sprite-motion-mcp
+## What happens through CI
 
-1. The command runs src/index.ts in src.
+1. The workflow runs src/index.ts in src and test/server.test.js and tests/ in test; it builds src/ in src; it checks vitest.config.ts in the repository root.
+2. That reaches pipeline (4 files).
 
 ## Who reads the results
 
-sprite-motion-mcp writes nothing this map can see.
+CI writes nothing this map can see.
 
 ## The other doors
 
 **Atlas** runs no file this map can see.
 
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
+**sprite-motion-mcp** (a command people run) runs src/index.ts.
+
 ## What breaks what
 
-No part is imported by another part, and no part sits on the path of two doors.
+- **pipeline** is imported by 1 part (test) and sits on the path of 1 door.
+- **src** is imported only from tests, by 1 part (test), and sits on the path of 2 doors.
 
 ## What tends to change together
 
@@ -40,11 +55,7 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 
 ## What no test touches
 
-- **pipeline** is imported by no test.
-
-src is touched by tests only through a spawn: a test runs its files as a child process.
-
-test/server.test.js runs in no workflow.
+Every code part is imported by at least one test.
 
 ## Written but never read
 
@@ -60,19 +71,20 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, docs/ and the repository root. The data in poses/ is written by no code this map names; 3 writes with paths built at run time may land here.
+People write .github/, docs/ and the repository root. The data in poses/ is written by no code this map names; 4 writes with paths built at run time may land here.
 
 ## Where to start
 
-src/index.ts → src/run.ts → src/config.ts
+.github/workflows/ci.yml → src/index.ts → src/server.ts → src/run.ts → src/config.ts
 
-Read those in order to follow one run of sprite-motion-mcp end to end.
+Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
-- 3 writes and 3 reads use paths built at run time and are not named here.
-- 5 writes and 4 reads go to a path their caller passes, not to this repository.
-- 3 commands are built at run time and not followed.
+- 1 import could not be resolved: `tests/test_fuzz_corpus.py` imports a path built at run time.
+- 4 writes and 5 reads use paths built at run time and are not named here.
+- 3 writes and 6 reads go to a path their caller passes, not to this repository.
+- 4 commands are built at run time and not followed, 1 of them in tests.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

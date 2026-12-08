@@ -23,15 +23,29 @@ PLACEMENT FORMATS (dispatched per-weapon):
     + image-space `gripAnchor`/`tipAnchor`; the weapon is auto-oriented from its geometry. Still supported.
   Dispatch key: presence of `rootTransform` -> v4, else v3.
 """
-import bpy, sys, os, json, math, mathutils, numpy as np
-argv = sys.argv[sys.argv.index("--")+1:]
-def arg(n, d=None): return argv[argv.index(n)+1] if n in argv else d
-PLACE = arg("--placement"); CHAR = arg("--char"); OUT = arg("--out")
-MANIFEST = arg("--manifest"); OUTDIR = arg("--outdir")
-ASSETS_CLI = dict(kv.split("=", 1) for kv in arg("--weapons", "").split(",") if "=" in kv)
+import json
+import math
+import os
+import sys
+
+import bpy
+import mathutils
+import numpy as np
+
+_PIPELINE_DIR = os.path.dirname(os.path.abspath(__file__))
+if _PIPELINE_DIR not in sys.path:
+    sys.path.insert(0, _PIPELINE_DIR)
+
+from pure_helpers import (
+    normalize_role_delta_steps,
+    parse_cli_arg,
+    parse_weapons_cli,
+    safe_output_stem,
+    validate_v4_root_transform,
+)
+
 V = mathutils.Vector
 C = mathutils.Matrix.Rotation(math.radians(90), 4, 'X')   # glTF/three.js (Y-up) -> Blender (Z-up)
-P = json.load(open(PLACE, encoding="utf-8"))
 
 def co(o): return np.array([(v.co.x, v.co.y, v.co.z) for v in o.data.vertices])
 
@@ -117,10 +131,10 @@ def place_v4(w, arm, assets):
     asset = w["asset"]; path = assets.get(asset); bone = w["bone"]
     if not path or not os.path.exists(path): print(f"[skip] no GLB for '{asset}'", flush=True); return
     if bone not in arm.data.bones: print(f"[skip] bone '{bone}' absent", flush=True); return
+    pos, q, s = validate_v4_root_transform(w["rootTransform"])
     hal = _import_weapon(asset, path)                                    # verts now baked to C @ v_local (Blender Z-up)
-    rt = w["rootTransform"]; q = rt["quaternion"]; s = float(rt.get("scale", 1.0))
     quat = mathutils.Quaternion((q[3], q[0], q[1], q[2]))               # three.js [x,y,z,w] -> mathutils (w,x,y,z)
-    M_gltf = mathutils.Matrix.Translation(V(rt["position"])) @ quat.to_matrix().to_4x4() @ mathutils.Matrix.Scale(s, 4)
+    M_gltf = mathutils.Matrix.Translation(V(pos)) @ quat.to_matrix().to_4x4() @ mathutils.Matrix.Scale(s, 4)
     hal.matrix_world = C @ M_gltf @ C.inverted()                        # weapon world matrix, Blender space (conjugation)
     bpy.context.view_layer.update()
     grip = w.get("attachPoint"); tip = w.get("tipPoint")               # character-root Y-up points -> Blender via C
@@ -200,18 +214,12 @@ def apply_pose(arm, pose):
     print(f"[posed] {len(posed)} bone(s)", flush=True)
 
 def _role_delta_steps(spec):
-    """Normalize a role's rotation spec to an ordered list of (axis, deg).
+    """Normalize a role's rotation spec to an ordered list of (axis Vector, deg).
     Accepts BOTH the single-axis form {axis,deg} (back-compat) and the multi-axis
     sequence [{axis,deg}, ...] — a real stance needs >1 axis per joint, so the
     sequence is applied in order (each step is an OUTER world-axis rotation on top
-    of the prior). A bare list of [x,y,z,deg]-less dicts is tolerated too."""
-    if spec is None: return []
-    seq = spec if isinstance(spec, list) else [spec]
-    out = []
-    for s in seq:
-        if not isinstance(s, dict): continue
-        out.append((V(s.get("axis", [1, 0, 0])).normalized(), float(s.get("deg", 0))))
-    return out
+    of the prior)."""
+    return [(V(axis), deg) for axis, deg in normalize_role_delta_steps(spec)]
 
 def apply_role_pose(arm, pose, rolemap):
     """Apply a Claude/MCP-authored canonical pose: per-role WORLD-axis delta rotations (Blender Z-up frame:
@@ -277,20 +285,41 @@ def rig_character(char_glb, block, assets, out):
     bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', use_selection=True)
     print(f"[export] {out} ({os.path.getsize(out)//1024} KB)", flush=True)
 
-man = json.load(open(MANIFEST, encoding="utf-8")) if MANIFEST else {}
-assets = dict(man.get("weapons", {})); assets.update(ASSETS_CLI)
-man_chars = man.get("characters", {})
 
-if P.get("format") == "sprite-motion.placements" or "characters" in P:    # whole roster
-    outdir = OUTDIR or "."; os.makedirs(outdir, exist_ok=True)
-    chars = P.get("characters", [])
-    print(f"[bridge] roster: {len(chars)} character(s)", flush=True)
-    for block in chars:
-        name = block.get("skeleton"); glb = man_chars.get(name)
-        if not glb or not os.path.exists(glb):
-            print(f"[skip] no rigged GLB mapped for '{name}'", flush=True); continue
-        rig_character(glb, block, assets, os.path.join(outdir, f"{name}_placed.glb"))
-else:                                                                     # single character
-    if not CHAR: print("[error] single placement needs --char <rigged>.glb", flush=True); sys.exit(1)
-    rig_character(CHAR, P, assets, OUT or os.path.splitext(CHAR)[0] + "_placed.glb")
-print("BRIDGE DONE", flush=True)
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:]
+    place_path = parse_cli_arg(argv, "--placement")
+    char_path = parse_cli_arg(argv, "--char")
+    out_path = parse_cli_arg(argv, "--out")
+    manifest_path = parse_cli_arg(argv, "--manifest")
+    outdir_path = parse_cli_arg(argv, "--outdir")
+    assets_cli = parse_weapons_cli(parse_cli_arg(argv, "--weapons", "") or "")
+    with open(place_path, encoding="utf-8") as fh:
+        payload = json.load(fh)
+    man = json.load(open(manifest_path, encoding="utf-8")) if manifest_path else {}
+    assets = dict(man.get("weapons", {}))
+    assets.update(assets_cli)
+    man_chars = man.get("characters", {})
+
+    if payload.get("format") == "sprite-motion.placements" or "characters" in payload:    # whole roster
+        outdir = outdir_path or "."
+        os.makedirs(outdir, exist_ok=True)
+        chars = payload.get("characters", [])
+        print(f"[bridge] roster: {len(chars)} character(s)", flush=True)
+        for block in chars:
+            name = safe_output_stem(block.get("skeleton"), "skeleton")
+            glb = man_chars.get(name)
+            if not glb or not os.path.exists(glb):
+                print(f"[skip] no rigged GLB mapped for '{name}'", flush=True)
+                continue
+            rig_character(glb, block, assets, os.path.join(outdir, f"{name}_placed.glb"))
+    else:                                                                     # single character
+        if not char_path:
+            print("[error] single placement needs --char <rigged>.glb", flush=True)
+            sys.exit(1)
+        rig_character(char_path, payload, assets, out_path or os.path.splitext(char_path)[0] + "_placed.glb")
+    print("BRIDGE DONE", flush=True)
+
+
+if __name__ == "__main__":
+    main()
