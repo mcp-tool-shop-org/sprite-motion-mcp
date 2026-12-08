@@ -2,6 +2,7 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/sprite-motion-mcp)](https://m8ven.ai/mcp/mcp-tool-shop-org/sprite-motion-mcp?s=readme)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/sprite-motion-mcp/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/sprite-motion-mcp)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17843/badge)](https://www.bestpractices.dev/projects/17843)
 
 **Drive the studio's rigged-character pipeline from an agent — decimate, auto-rig, pose, attach weapons, render, and verify, without touching a browser or a shell.**
 
