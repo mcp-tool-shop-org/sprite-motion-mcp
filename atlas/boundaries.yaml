@@ -27,4 +27,6 @@ boundaries:
   - name: test
     globs:
       - test/**
+      - tests/**
+      - fuzz/**
     role: test
