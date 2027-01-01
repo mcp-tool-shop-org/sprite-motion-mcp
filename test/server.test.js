@@ -7,7 +7,7 @@
 // Run with:  npm test   (which does `npm run build` first, then `node --test test/`)
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, existsSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -41,6 +41,26 @@ async function withClient(fn, env) {
     await client.close();
   }
 }
+
+test("compiled batch makes one launch per character and skips the jury when Blender is unavailable", async () => {
+  const root = mkdtempSync(join(tmpdir(), "motion-"));
+  try {
+    writeFileSync(join(root, "rig.glb"), Buffer.from([103,108,84,70,2,0,0,0]));
+    await withClient(async (client) => {
+      const roster = ["first", "second"].map(name => ({ name, char: "rig.glb", roleMap: { hips: "bone_0" } }));
+      const result = await client.callTool({ name: "batch_roster", arguments: { roster, outDir: "renders" } });
+      assert.match(result.content[0].text, /\[SKIP\] first.*\n.*\[SKIP\] second/);
+      const log = readFileSync(join(root, "run-manifest.jsonl"), "utf8").trim().split("\n").map(s => JSON.parse(s));
+      assert.deepEqual(log.map(step => step.label), ["pose+render:first", "pose+render:second"]);
+      for (const step of log) {
+        assert.ok(step.args.some(arg => arg.endsWith("batch_character.py")));
+        assert.notEqual(step.code, 0);
+      }
+    }, { SPRITE_MOTION_WORKDIR: root, SPRITE_MOTION_BLENDER: join(root, "unavailable") });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
 test("compiled server checks image type and scopes empty batch output", async () => {
   const root = mkdtempSync(join(tmpdir(), "motion-"));

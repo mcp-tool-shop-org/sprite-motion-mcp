@@ -24,6 +24,7 @@ import {
   validateWslPath,
 } from "./validators.js";
 
+import { runRoster } from "./batch.js";
 import { Workspace } from "./workspace.js";
 
 const files = new Workspace(config.workDir);
@@ -450,23 +451,17 @@ export const TOOLS: Tool[] = [
           ? checklist
           : "torn/melted/collapsed geometry at a bent joint; a detached limb; holes in the armor; not a coherent armored humanoid";
       const out: string[] = [`[batch_roster] ${validatedEntries.length} character(s)`];
-      for (const c of validatedEntries) {
-        const { posed, viewDir } = c;
+      const reports = await runRoster(validatedEntries, async c => {
         const pj = writePlacement(c.roleMap, c.roleRotations);
-        const rp = await blender("apply_placement.py", ["--char", c.char, "--placement", pj, "--out", posed], `pose:${c.name}`);
-        if (rp.code !== 0) {
-          out.push(`  [SKIP] ${c.name}: pose failed — ${rp.stderr.slice(-120)}`);
-          continue;
+        const rendered = await blender("batch_character.py", [
+          "--char", c.char, "--placement", pj, "--posed", c.posed,
+          "--views-dir", c.viewDir, "--tag", c.name,
+        ], "pose+render:" + c.name);
+        if (rendered.code !== 0 || !rendered.stdout.split(/\r?\n/).includes("BATCH CHARACTER READY")) {
+          throw new Error("pose/render failed " + rendered.stderr.slice(-120));
         }
-        const rendered = await blender(
-          "turntable.py",
-          ["--glb", posed, "--out", viewDir, "--views", "8", "--size", "768", "--tag", c.name],
-          `render:${c.name}`,
-        );
-        if (rendered.code !== 0) {
-          out.push("  [SKIP] " + c.name + ": render failed");
-          continue;
-        }
+      }, async c => {
+        const { posed, viewDir } = c;
         const args = [
           "--image",
           files.image(join(viewDir, `${c.name}_0.png`)),
@@ -484,12 +479,14 @@ export const TOOLS: Tool[] = [
         if (c.reference) args.push("--reference", c.reference);
         if (c.intended) args.push("--intended", c.intended);
         const rj = await python("jury.py", args, `jury:${c.name}`);
+        if (rj.code !== 0) throw new Error("jury process failed");
         const v = parseVerdict(rj.stdout);
-        out.push(
+        return (
           `  [${v.verdict || "ERR"}] ${c.name}  (${v.passes ?? "?"}/${v.of ?? "?"})  -> ${posed}` +
-            (v.verdict && v.verdict !== "PASS" ? "  ⛔ ANDON HALT (review before ship)" : ""),
+            (v.verdict && v.verdict !== "PASS" ? "  ⛔ ANDON HALT (review before ship)" : "")
         );
-      }
+      });
+      for (const report of reports) out.push(report);
       out.push(`\nIdempotent: re-run to refresh. Compensator: delete <name>_*.glb to revert a character.`);
       return text(out.join("\n"));
     },
