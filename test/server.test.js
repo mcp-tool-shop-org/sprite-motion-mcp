@@ -7,6 +7,8 @@
 // Run with:  npm test   (which does `npm run build` first, then `node --test test/`)
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, existsSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -23,8 +25,9 @@ const EXPECTED_TOOLS = [
 const HINT_KEYS = ["readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint"];
 
 // Spawn the compiled server over stdio, run `fn`, then always shut the child down.
-async function withClient(fn) {
+async function withClient(fn, env) {
   const transport = new StdioClientTransport({
+    env,
     command: process.execPath, // absolute path to this node binary (robust on Windows)
     args: [SERVER],
     cwd: REPO_ROOT,
@@ -38,6 +41,24 @@ async function withClient(fn) {
     await client.close();
   }
 }
+
+test("compiled server checks image type and scopes empty batch output", async () => {
+  const root = mkdtempSync(join(tmpdir(), "motion-"));
+  try {
+    writeFileSync(join(root, "unfinished.png"), "pending");
+    await withClient(async (client) => {
+      const image = await client.callTool({ name: "jury_render", arguments: {
+        image: "unfinished.png", context: "preview", checklist: "pose",
+      } });
+      assert.match(image.content[0].text, /Invalid workspace asset signature/);
+      const batch = await client.callTool({ name: "batch_roster", arguments: { roster: [], outDir: "output" } });
+      assert.match(batch.content[0].text, /0 character/);
+      assert.ok(existsSync(join(root, "output")));
+    }, { SPRITE_MOTION_WORKDIR: root });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
 const bodyOf = (res) => (res.content || []).map((c) => c.text || "").join("\n");
 

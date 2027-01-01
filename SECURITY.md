@@ -33,7 +33,13 @@ store credentials, accept inbound connections, or publish/push anything.
 
 ### Operator notes
 
-- Treat input mesh/GLB paths as trusted local files; the server reads and rewrites them via Blender.
+- Set `SPRITE_MOTION_WORKDIR` to a dedicated asset directory (default `_runs`).
+  Stage trusted GLB 2.0 meshes, single-character placement JSON and PNG/JPEG images there.
+  The server resolves relative inputs and outputs there and accepts absolute paths only inside it.
+  WSL paths must refer to the same directory through a mounted drive on Windows.
+  Keep unrelated data, links and concurrent writers out of this directory. Header checks
+  identify file types. They cannot sandbox Blender, verify embedded assets or prevent
+  another process from replacing a file after validation.
 - WSL UniRig runs with your WSL user's privileges; the rig script path is configurable
   (`SPRITE_MOTION_RIG_WSL`) and should point only at the audited bundled/staged script.
 

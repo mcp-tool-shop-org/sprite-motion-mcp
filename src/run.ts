@@ -1,3 +1,4 @@
+import { Workspace } from "./workspace.js";
 // Spawn helpers + a PIN_PER_STEP run manifest. Every pipeline step is recorded byte-replayably:
 // the resolved executable, the script, the exact argv, exit code, and a timestamp.
 import { spawn } from "node:child_process";
@@ -43,7 +44,7 @@ function pin(entry: Record<string, unknown>) {
   try {
     mkdirSync(config.workDir, { recursive: true });
     if (!pinned) { pinned = true; }
-    appendFileSync(join(config.workDir, "run-manifest.jsonl"),
+    appendFileSync(new Workspace(config.workDir).output("run-manifest.jsonl", ".jsonl"),
       JSON.stringify({ ...entry, blender: config.blender }) + "\n");
   } catch { /* manifest is best-effort; never block the tool on it */ }
 }
