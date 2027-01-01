@@ -25,7 +25,8 @@ export async function run(exe: string, args: string[], opts: { cwd?: string; lab
 
 /** Run a Blender-python pipeline script: blender -b --python <pipeline/script> -- <args...> */
 export function blender(script: string, args: string[], label?: string): Promise<RunResult> {
-  return run(config.blender, ["-b", "--python", join(config.pipelineDir, script), "--", ...args], { label: label || script });
+  const flags = script === "batch_character.py" ? ["--python-exit-code", "1"] : [];
+  return run(config.blender, ["-b", ...flags, "--python", join(config.pipelineDir, script), "--", ...args], { label: label || script });
 }
 
 /** Run a standalone python script (the jury): python <pipeline/script> <args...> */

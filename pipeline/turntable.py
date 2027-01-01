@@ -22,8 +22,9 @@ if _PIPELINE_DIR not in sys.path:
 from pure_helpers import parse_cli_arg, safe_output_stem
 
 
-def main():
-    argv = sys.argv[sys.argv.index("--") + 1:]
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[sys.argv.index("--") + 1:]
     GLB = parse_cli_arg(argv, "--glb")
     OUT = parse_cli_arg(argv, "--out")
     VIEWS = int(parse_cli_arg(argv, "--views", "8"))

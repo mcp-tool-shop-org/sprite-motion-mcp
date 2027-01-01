@@ -286,8 +286,9 @@ def rig_character(char_glb, block, assets, out):
     print(f"[export] {out} ({os.path.getsize(out)//1024} KB)", flush=True)
 
 
-def main():
-    argv = sys.argv[sys.argv.index("--") + 1:]
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[sys.argv.index("--") + 1:]
     place_path = parse_cli_arg(argv, "--placement")
     char_path = parse_cli_arg(argv, "--char")
     out_path = parse_cli_arg(argv, "--out")
