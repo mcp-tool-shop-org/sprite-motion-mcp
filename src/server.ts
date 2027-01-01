@@ -1,6 +1,6 @@
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { config } from "./config.js";
 import { blender, python, wsl } from "./run.js";
@@ -24,10 +24,14 @@ import {
   validateWslPath,
 } from "./validators.js";
 
-const tmp = (name: string) => {
+import { Workspace } from "./workspace.js";
+
+const files = new Workspace(config.workDir);
+
+function scratch() {
   mkdirSync(config.workDir, { recursive: true });
-  return join(config.workDir, name);
-};
+  return mkdtempSync(join(config.workDir, "_load-"));
+}
 const text = (s: string) => ({ content: [{ type: "text", text: s }] });
 const lines = (out: string, re: RegExp, code: number, err: string) =>
   out.split("\n").filter((l) => re.test(l)).join("\n") || `[error ${code}] ${err.slice(-400)}`;
@@ -65,10 +69,12 @@ function writePlacement(
   weapons: unknown[] = [],
 ) {
   placementSeq += 1;
-  const pj = tmp(`_placement_${Date.now()}_${placementSeq}.json`);
+  mkdirSync(config.workDir, { recursive: true });
+  const pj = join(config.workDir, `_placement_${Date.now()}_${placementSeq}.json`);
   writeFileSync(
     pj,
     JSON.stringify(buildPlacementPayload(roleMap, roleRotations as any, weapons), null, 2),
+    { flag: "wx" },
   );
   return pj;
 }
@@ -106,14 +112,14 @@ export const TOOLS: Tool[] = [
     name: "load_rig",
     description:
       "Import a rigged GLB and report its armature (bones + world head/tail) so a roleMap can be confirmed (UNCERTAINTY_GATED: the auto-proposal must be human-confirmed).",
-    inputSchema: S({ glb: str("absolute path to a rigged .glb") }, ["glb"]),
+    inputSchema: S({ glb: str("workspace path to a rigged .glb") }, ["glb"]),
     // Spawns Blender to inspect a GLB; reads the input and writes only throwaway scratch (never a
     // caller-chosen path), so it is non-destructive; deterministic inspection; purely local (no network).
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     handler: async ({ glb }) => {
       const glbRes = validateNonEmptyString(glb, "glb");
       if (!glbRes.ok) return text(`[error] ${glbRes.error}`);
-      const r = await blender("bones.py", ["--glb", glbRes.value, "--out", tmp("_load")], "load_rig");
+      const r = await blender("bones.py", ["--glb", files.mesh(glbRes.value), "--out", scratch()], "load_rig");
       const bones = r.stdout.split("\n").filter((l) => /ARM=|^\s+bone_|\[mesh bbox\]/.test(l)).join("\n");
       return text(
         (r.code === 0 ? "[loaded]\n" : `[error ${r.code}]\n${r.stderr.slice(-400)}\n`) +
@@ -143,7 +149,7 @@ export const TOOLS: Tool[] = [
       if (!trisRes.ok) return text(`[error] ${trisRes.error}`);
       const r = await blender(
         "decimate.py",
-        ["--in", inRes.value, "--out", outRes.value, "--target", String(trisRes.value)],
+        ["--in", files.mesh(inRes.value), "--out", files.output(outRes.value), "--target", String(trisRes.value)],
         "decimate",
       );
       return text(lines(r.stdout, /\[(before|after|clean|export)\]|DECIMATE OK/, r.code, r.stderr));
@@ -161,7 +167,7 @@ export const TOOLS: Tool[] = [
       const pathRes = validateWslPath(wslMeshPath);
       if (!pathRes.ok) return text(`[error] ${pathRes.error}`);
       const script = config.rigScriptWslPath || "/mnt/e/AI-Models/_wsl_rig_mesh.sh";
-      const r = await wsl(script, [pathRes.value], "rig_mesh");
+      const r = await wsl(script, [files.wslMesh(pathRes.value)], "rig_mesh");
       return text(
         (r.code === 0 ? "[rigged]\n" : `[wsl exit ${r.code}]\n`) +
           r.stdout.split("\n").filter((l) => /SKEL_OK|SKIN_OK|RIGGED_OK|_FAIL|DONE/.test(l)).join("\n"),
@@ -185,7 +191,7 @@ export const TOOLS: Tool[] = [
       if (!factorRes.ok) return text(`[error] ${factorRes.error}`);
       const r = await blender(
         "clean_skin.py",
-        ["--glb", glbRes.value, "--apply", "--rigidify", String(factorRes.value), "--out", outRes.value],
+        ["--glb", files.mesh(glbRes.value), "--apply", "--rigidify", String(factorRes.value), "--out", files.output(outRes.value)],
         "rigidify",
       );
       return text(lines(r.stdout, /elbow-band|\[clean\]|\[export\]|CLEAN DONE/, r.code, r.stderr));
@@ -228,8 +234,10 @@ export const TOOLS: Tool[] = [
         rr = loaded.value.roleRotations;
       }
       if (!rr) return text("[error] provide a `pose` name or inline `roleRotations`.");
+      const source = files.mesh(charRes.value);
+      const target = files.output(outRes.value);
       const pj = writePlacement(rmRes.value, rr);
-      const r = await blender("apply_placement.py", ["--char", charRes.value, "--placement", pj, "--out", outRes.value], "apply_pose");
+      const r = await blender("apply_placement.py", ["--char", source, "--placement", pj, "--out", target], "apply_pose");
       return text(lines(r.stdout, /\[posed|\[export\]|BRIDGE DONE/, r.code, r.stderr));
     },
   },
@@ -244,7 +252,7 @@ export const TOOLS: Tool[] = [
         placement: str("a sprite-motion.placement v4 JSON path (carries roleMap?, pose?, weapons[])"),
         weapons: {
           type: "object",
-          description: "asset → weapon GLB path, e.g. {halberd:'/path/halberd.glb'}",
+          description: "asset → weapon GLB path, e.g. {halberd:'weapons/halberd.glb'}",
           additionalProperties: { type: "string" },
         },
       },
@@ -261,10 +269,15 @@ export const TOOLS: Tool[] = [
       const placeRes = validateNonEmptyString(placement, "placement");
       if (!placeRes.ok) return text(`[error] ${placeRes.error}`);
       const wRes = validateWeaponsMap(weapons);
-      if (!wRes.ok) return text(`[error] ${wRes.error}`);
+      if (!wRes.ok) return text("[error] " + wRes.error);
+      const assets = wRes.value.entries.map(([key, value]) => {
+        const path = files.mesh(value);
+        if (path.includes(",")) throw new Error("Weapon path cannot contain a comma");
+        return key + "=" + path;
+      });
       const r = await blender(
         "apply_placement.py",
-        ["--char", charRes.value, "--placement", placeRes.value, "--weapons", wRes.value.argString, "--out", outRes.value],
+        ["--char", files.mesh(charRes.value), "--placement", files.placement(placeRes.value), "--weapons", assets.join(","), "--out", files.output(outRes.value)],
         "attach_weapon",
       );
       return text(lines(r.stdout, /\[placed|\[posed|\[export\]|BRIDGE DONE/, r.code, r.stderr));
@@ -288,12 +301,13 @@ export const TOOLS: Tool[] = [
       const ttRes = validateTurntableParams({ views, size, tag });
       if (!ttRes.ok) return text(`[error] ${ttRes.error}`);
       const { views: v, size: s, tag: t } = ttRes.value;
+      const directory = files.views(outDirRes.value, t, v);
       const r = await blender(
         "turntable.py",
-        ["--glb", glbRes.value, "--out", outDirRes.value, "--views", String(v), "--size", String(s), "--tag", t],
+        ["--glb", files.mesh(glbRes.value), "--out", directory, "--views", String(v), "--size", String(s), "--tag", t],
         "render",
       );
-      return text(lines(r.stdout, /\[bbox\]|MONTAGE|TURNTABLE DONE/, r.code, r.stderr) + `\n(views in ${outDirRes.value}: ${t}_0..${v - 1}.png)`);
+      return text(lines(r.stdout, /\[bbox\]|MONTAGE|TURNTABLE DONE/, r.code, r.stderr) + `\n(views in ${directory}: ${t}_0..${v - 1}.png)`);
     },
   },
   {
@@ -326,7 +340,7 @@ export const TOOLS: Tool[] = [
 
       const args = [
         "--image",
-        imgRes.value,
+        files.image(imgRes.value),
         "--context",
         ctxRes.value,
         "--checklist",
@@ -341,7 +355,7 @@ export const TOOLS: Tool[] = [
       if (reference !== undefined && reference !== "") {
         const refRes = validateNonEmptyString(reference, "reference");
         if (!refRes.ok) return text(`[error] ${refRes.error}`);
-        args.push("--reference", refRes.value);
+        args.push("--reference", files.image(refRes.value));
       }
       if (intended !== undefined && intended !== "") {
         const intRes = validateNonEmptyString(intended, "intended");
@@ -390,6 +404,8 @@ export const TOOLS: Tool[] = [
       const validatedEntries: {
         name: string;
         char: string;
+        posed: string;
+        viewDir: string;
         roleMap: Record<string, string>;
         pose: string;
         roleRotations: Record<string, unknown>;
@@ -397,6 +413,8 @@ export const TOOLS: Tool[] = [
         intended?: string;
       }[] = [];
 
+      const directory = files.directory(outDirRes.value);
+      const names = new Set<string>();
       for (let i = 0; i < roster.length; i++) {
         const c = roster[i];
         if (!isPlainObject(c)) return text(`[error] roster[${i}] must be an object.`);
@@ -410,40 +428,48 @@ export const TOOLS: Tool[] = [
         if (typeof poseName !== "string") return text(`[error] roster[${i}].pose must be a string.`);
         const loaded = loadBundledPose(poseName);
         if (!loaded.ok) return text(`[error] roster[${i}]: ${loaded.error}`);
+        const key = nameRes.value.toLowerCase();
+        if (names.has(key)) return text("[error] duplicate roster name");
+        names.add(key);
         validatedEntries.push({
+          posed: files.output(join(directory, nameRes.value + "_" + poseName + ".glb")),
+          viewDir: files.views(join(directory, nameRes.value + "_views"), nameRes.value, 8),
           name: nameRes.value,
-          char: charRes.value,
+          char: files.mesh(charRes.value),
           roleMap: rmRes.value,
           pose: poseName,
           roleRotations: loaded.value.roleRotations,
-          reference: typeof c.reference === "string" && c.reference.trim() ? c.reference : undefined,
+          reference: typeof c.reference === "string" && c.reference.trim() ? files.image(c.reference) : undefined,
           intended: typeof c.intended === "string" && c.intended.trim() ? c.intended : undefined,
         });
       }
 
-      mkdirSync(outDirRes.value, { recursive: true });
+      mkdirSync(directory, { recursive: true });
       const chk =
         typeof checklist === "string" && checklist.trim().length > 0
           ? checklist
           : "torn/melted/collapsed geometry at a bent joint; a detached limb; holes in the armor; not a coherent armored humanoid";
       const out: string[] = [`[batch_roster] ${validatedEntries.length} character(s)`];
       for (const c of validatedEntries) {
-        const posed = join(outDirRes.value, `${c.name}_${c.pose}.glb`);
-        const viewDir = join(outDirRes.value, `${c.name}_views`);
+        const { posed, viewDir } = c;
         const pj = writePlacement(c.roleMap, c.roleRotations);
         const rp = await blender("apply_placement.py", ["--char", c.char, "--placement", pj, "--out", posed], `pose:${c.name}`);
         if (rp.code !== 0) {
           out.push(`  [SKIP] ${c.name}: pose failed — ${rp.stderr.slice(-120)}`);
           continue;
         }
-        await blender(
+        const rendered = await blender(
           "turntable.py",
           ["--glb", posed, "--out", viewDir, "--views", "8", "--size", "768", "--tag", c.name],
           `render:${c.name}`,
         );
+        if (rendered.code !== 0) {
+          out.push("  [SKIP] " + c.name + ": render failed");
+          continue;
+        }
         const args = [
           "--image",
-          join(viewDir, `${c.name}_0.png`),
+          files.image(join(viewDir, `${c.name}_0.png`)),
           "--context",
           `the ${c.name} game character in a ${c.pose} pose, front view, grey bg`,
           "--checklist",
