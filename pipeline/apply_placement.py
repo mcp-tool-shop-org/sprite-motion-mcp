@@ -40,6 +40,7 @@ from pure_helpers import (
     normalize_role_delta_steps,
     parse_cli_arg,
     parse_weapons_cli,
+    resolve_roster_output_path,
     safe_output_stem,
     validate_v4_root_transform,
 )
@@ -297,7 +298,11 @@ def main(argv=None):
     assets_cli = parse_weapons_cli(parse_cli_arg(argv, "--weapons", "") or "")
     with open(place_path, encoding="utf-8") as fh:
         payload = json.load(fh)
-    man = json.load(open(manifest_path, encoding="utf-8")) if manifest_path else {}
+    if manifest_path:
+        with open(manifest_path, encoding="utf-8") as fh:
+            man = json.load(fh)
+    else:
+        man = {}
     assets = dict(man.get("weapons", {}))
     assets.update(assets_cli)
     man_chars = man.get("characters", {})
@@ -313,7 +318,8 @@ def main(argv=None):
             if not glb or not os.path.exists(glb):
                 print(f"[skip] no rigged GLB mapped for '{name}'", flush=True)
                 continue
-            rig_character(glb, block, assets, os.path.join(outdir, f"{name}_placed.glb"))
+            out_file = resolve_roster_output_path(outdir, name)
+            rig_character(glb, block, assets, out_file)
     else:                                                                     # single character
         if not char_path:
             print("[error] single placement needs --char <rigged>.glb", flush=True)

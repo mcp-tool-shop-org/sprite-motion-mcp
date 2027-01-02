@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
@@ -206,6 +208,228 @@ class TestBundledPosesAndMockedBlenderImport(unittest.TestCase):
             self.assertEqual(len(steps), 1)
             self.assertAlmostEqual(steps[0][0][1], 1.0)
             self.assertEqual(steps[0][1], 30.0)
+
+
+class TestRosterExportPathSafety(unittest.TestCase):
+    """Offline unit tests for roster export path confinement and traversal rejection."""
+
+    @staticmethod
+    def _import_apply_placement():
+        fake_bpy = types.ModuleType("bpy")
+        fake_mathutils = types.ModuleType("mathutils")
+        fake_mathutils.Vector = lambda v=(0, 0, 0): tuple(v)
+
+        class _FakeMat:
+            @staticmethod
+            def Rotation(_rad, _size, _axis):
+                return _FakeMat()
+
+        fake_mathutils.Matrix = _FakeMat
+        fake_numpy = types.ModuleType("numpy")
+        return mock.patch.dict(
+            sys.modules,
+            {"bpy": fake_bpy, "mathutils": fake_mathutils, "numpy": fake_numpy},
+        )
+
+    def test_resolve_roster_output_path_rejects_traversal_and_reserved_names(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            outdir = Path(tmp) / "out"
+            outdir.mkdir()
+
+            safe_path = pure_helpers.resolve_roster_output_path(str(outdir), "knight_01")
+            self.assertEqual(
+                safe_path,
+                os.path.join(os.path.realpath(str(outdir)), "knight_01_placed.glb"),
+            )
+
+            bad_names = [
+                "",
+                None,
+                "..",
+                "../escape",
+                "..\\escape",
+                "a/../b",
+                "/etc/passwd",
+                "\\windows\\system32",
+                "C:evil",
+                "C:\\evil",
+                "sub/char",
+                "sub\\char",
+                ".hidden",
+                "bad\0name",
+                "CON",
+                "nul.hero",
+                "LPT1.glb",
+            ]
+            for bad in bad_names:
+                with self.subTest(bad=bad):
+                    with self.assertRaises(ValueError):
+                        pure_helpers.resolve_roster_output_path(str(outdir), bad)
+
+            for bad_dir in ["", None, "bad\0dir"]:
+                with self.subTest(bad_dir=bad_dir):
+                    with self.assertRaises(ValueError):
+                        pure_helpers.resolve_roster_output_path(bad_dir, "knight_01")
+
+    def test_resolve_roster_output_path_rejects_symlinks_dirs_and_realpath_escape(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            outdir = root / "out"
+            outdir.mkdir()
+            outside = root / "outside.glb"
+            outside.write_bytes(b"glTF")
+
+            # Reject existing directory at target output path.
+            dir_collision = outdir / "dirchar_placed.glb"
+            dir_collision.mkdir()
+            with self.assertRaises(ValueError):
+                pure_helpers.resolve_roster_output_path(str(outdir), "dirchar")
+
+            # Exercise real OS symlinks (existing target + dangling target) when supported.
+            for stem, target in [
+                ("link_existing", outside),
+                ("link_dangling", root / "nonexistent_outside.glb"),
+            ]:
+                link_path = outdir / f"{stem}_placed.glb"
+                try:
+                    os.symlink(str(target), str(link_path))
+                except (OSError, NotImplementedError):
+                    continue
+                with self.subTest(symlink=stem):
+                    with self.assertRaises(ValueError):
+                        pure_helpers.resolve_roster_output_path(str(outdir), stem)
+
+            # Deterministic symlink + realpath escape checks (always run on all OSes).
+            with mock.patch(
+                "os.path.islink",
+                side_effect=lambda p: str(p).endswith("symchar_placed.glb"),
+            ):
+                with self.assertRaises(ValueError):
+                    pure_helpers.resolve_roster_output_path(str(outdir), "symchar")
+
+            real_outdir = os.path.realpath(str(outdir))
+            escaped = os.path.realpath(str(outside))
+
+            def _fake_realpath(p: str) -> str:
+                if p == str(outdir):
+                    return real_outdir
+                return escaped
+
+            with mock.patch("os.path.realpath", side_effect=_fake_realpath):
+                with self.assertRaises(ValueError):
+                    pure_helpers.resolve_roster_output_path(str(outdir), "escapechar")
+
+            with mock.patch("os.path.commonpath", side_effect=ValueError("different drives")):
+                with self.assertRaises(ValueError):
+                    pure_helpers.resolve_roster_output_path(str(outdir), "drivechar")
+
+    def test_apply_placement_roster_exports_safe_and_blocks_traversal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            outdir = root / "exports"
+            char_glb = root / "hero_rigged.glb"
+            char_glb.write_bytes(b"glTF")
+
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(
+                json.dumps({"characters": {"hero_01": str(char_glb)}, "weapons": {}}),
+                encoding="utf-8",
+            )
+
+            valid_placement = root / "valid_roster.json"
+            valid_placement.write_text(
+                json.dumps(
+                    {
+                        "format": "sprite-motion.placements",
+                        "characters": [
+                            {"skeleton": "hero_01", "weapons": []},
+                            {"skeleton": "unmapped_02", "weapons": []},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            with self._import_apply_placement():
+                if "apply_placement" in sys.modules:
+                    del sys.modules["apply_placement"]
+                import apply_placement
+
+                exported: list[tuple[str, str]] = []
+
+                def _fake_rig(glb, _block, _assets, out_file):
+                    exported.append((glb, out_file))
+
+                with mock.patch.object(apply_placement, "rig_character", side_effect=_fake_rig):
+                    apply_placement.main(
+                        [
+                            "--placement",
+                            str(valid_placement),
+                            "--manifest",
+                            str(manifest_path),
+                            "--outdir",
+                            str(outdir),
+                        ]
+                    )
+
+                self.assertEqual(len(exported), 1)
+                self.assertEqual(exported[0][0], str(char_glb))
+                expected_out = os.path.join(
+                    os.path.realpath(str(outdir)), "hero_01_placed.glb"
+                )
+                self.assertEqual(exported[0][1], expected_out)
+
+                # Untrusted roster with path traversal must fail before rig_character.
+                for bad_skel in ["../escape", "C:\\evil", "/etc/passwd", "sub/hero"]:
+                    bad_placement = root / "bad_roster.json"
+                    bad_placement.write_text(
+                        json.dumps(
+                            {
+                                "format": "sprite-motion.placements",
+                                "characters": [{"skeleton": bad_skel, "weapons": []}],
+                            }
+                        ),
+                        encoding="utf-8",
+                    )
+                    exported.clear()
+                    with self.subTest(bad_skel=bad_skel):
+                        with mock.patch.object(
+                            apply_placement, "rig_character", side_effect=_fake_rig
+                        ):
+                            with self.assertRaises(ValueError):
+                                apply_placement.main(
+                                    [
+                                        "--placement",
+                                        str(bad_placement),
+                                        "--manifest",
+                                        str(manifest_path),
+                                        "--outdir",
+                                        str(outdir),
+                                    ]
+                                )
+                        self.assertEqual(exported, [])
+
+                # Symlink at roster export target must fail before rig_character.
+                exported.clear()
+                with mock.patch(
+                    "os.path.islink",
+                    side_effect=lambda p: str(p).endswith("hero_01_placed.glb"),
+                ):
+                    with mock.patch.object(
+                        apply_placement, "rig_character", side_effect=_fake_rig
+                    ):
+                        with self.assertRaises(ValueError):
+                            apply_placement.main(
+                                [
+                                    "--placement",
+                                    str(valid_placement),
+                                    "--manifest",
+                                    str(manifest_path),
+                                    "--outdir",
+                                    str(outdir),
+                                ]
+                            )
+                self.assertEqual(exported, [])
 
 
 if __name__ == "__main__":
